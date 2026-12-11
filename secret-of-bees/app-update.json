@@ -150,8 +150,7 @@
     },
     {
       "build": 2026113000,
-      "update": "optional",
-      "min_build": 1
+      "update": "mandatory"
     }
   ]
 }
