@@ -104,8 +104,7 @@
     },
     {
       "build": 48,
-      "update": "optional",
-      "min_build": 1
+      "update": "mandatory"
     }
   ],
   "ios": [
