@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { pages, languages, redirects, filename } from '../_fonte/site.mjs';
 import { loadBlog, planPages, feedPath } from '../_fonte/blog.mjs';
+// The Discord invite codes are placeholders until the Owner swaps them: the generator refuses them without this variable.
+process.env.MELBEES_DISCORD_PENDENTE_OK ??= '1';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 export const generated = [

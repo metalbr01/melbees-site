@@ -2,7 +2,7 @@
 // entries. It writes nothing; gerar.mjs owns the shell (head, header, footer) and the file system.
 import fs from 'node:fs';
 import path from 'node:path';
-import { origin, languages, htmlLang, labels, byId, filename, blogRoutes, blogCategories, blogHosts, blogText, bannedCopy, formatDate, daily, escape } from './site.mjs';
+import { origin, languages, htmlLang, labels, byId, filename, blogRoutes, blogCategories, blogHosts, blogText, bannedCopy, formatDate, daily, discordUrl, escape } from './site.mjs';
 
 export const PAGE_SIZE = 10;
 export const RSS_LIMIT = 50;
@@ -275,6 +275,10 @@ function filters(lang, current, t) {
 function cta(lang, t) {
   return `<aside class="post-cta">${hostImg('mel', 'cta-mel')}<p>${t.lead}</p><div class="cta"><a class="btn" lang="${htmlLang[lang]}" href="${daily[lang]}?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog" rel="noopener">${t.play}</a></div></aside>`;
 }
+// Line under the Daily card of an article: its own Discord invite (blogArtigo), to talk about the post with the crew.
+function discordLine(lang, t) {
+  return `<aside class="post-discord"><p><a lang="${htmlLang[lang]}" href="${discordUrl('blogArtigo')}" rel="noopener">${escape(t.discordArticle)}</a></p></aside>`;
+}
 // Side column of the index and category pages: the games, so the width of a wide screen is not left empty.
 function sidebar(lang, t) {
   const utm = `?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog-lateral`;
@@ -284,6 +288,8 @@ function sidebar(lang, t) {
     [byId['como-jogar'].paths[lang], t.side.how, false],
     [byId.professores.paths[lang], t.side.teachers, false],
     [byId['campo-minado'].paths[lang], t.side.mines, false],
+    // Own invite for the blog lists, so the Discord server counts joins from here apart from the footer and the articles.
+    [discordUrl('blogPagina'), t.side.discord, true],
   ].map(([href, [title, text], external]) => `<li><a ${external ? 'rel="noopener" ' : 'class="keep-src" '}href="${href}"><strong>${escape(title)}</strong><span>${escape(text)}</span></a></li>`).join('');
   return `<aside class="lateral" aria-labelledby="lateral-t">${hostImg('mel', 'lateral-mel')}<h2 id="lateral-t">${t.side.title}</h2><ul>${items}</ul><a class="btn" lang="${htmlLang[lang]}" href="${daily[lang]}${utm}" rel="noopener">${t.play}</a></aside>`;
 }
@@ -341,7 +347,7 @@ export function renderBody(blog, page) {
   const cut = a.body.search(/<h2[\s>]/i);
   const video = a.video ? videoBlock(a, t) : '';
   const body = cut < 0 ? video + a.body : a.body.slice(0, cut) + video + a.body.slice(cut);
-  return `<article class="blog post">${hero}<div class="wrap"><div class="post-main"><div class="post-body">${body}</div>${gallery(a, t)}${cta(lang, t)}</div>${related(blog, a, t)}</div></article>`;
+  return `<article class="blog post">${hero}<div class="wrap"><div class="post-main"><div class="post-body">${body}</div>${gallery(a, t)}${cta(lang, t)}${discordLine(lang, t)}</div>${related(blog, a, t)}</div></article>`;
 }
 
 const jsonScript = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')}</script>`;

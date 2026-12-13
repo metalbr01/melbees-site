@@ -10,7 +10,7 @@ import { origin, pages, byId, languages, htmlLang, labels, filename } from '../_
 import { centers } from '../_fonte/tabuleiros.mjs';
 import { root, read, generated, attrs, publicFiles, blogGenerated, article, makeSite } from './helpers.mjs';
 import { loadBlog, parseArticle, imageSources, PAGE_SIZE, STATES } from '../_fonte/blog.mjs';
-import { blogCategories, blogHosts, blogText, daily, bannedCopy } from '../_fonte/site.mjs';
+import { blogCategories, blogHosts, blogText, daily, bannedCopy, discordInvites } from '../_fonte/site.mjs';
 const banned = /\u2014|adsense|destaque do google|loja em destaque|sem anúncios|sem chutar|feito no brasil|from brazil|nova temporada|\bwordle\b|\btermo\b|\bpr[eê]mios?\b|\bsorteios?\b|\bprizes?\b|\bsweepstakes?\b/iu;
 
 test('every published HTML page is covered, with shared navigation and privacy', () => {
@@ -943,4 +943,39 @@ test('blog: a symlinked blog directory stops the generator before anything is wr
   assert.equal(r.ok, false);
   assert.match(r.out, /link simb/);
   assert.deepEqual(fs.readdirSync(outside), []);
+});
+
+test('Discord: one invite per place (footer, blog lists, articles) and placeholders stop the generator', () => {
+  const url = place => `https://discord.gg/${discordInvites[place]}`;
+  for (const item of generated) {
+    const footer = /<footer>([\s\S]*?)<\/footer>/.exec(read(item.file))?.[1];
+    assert.ok(footer?.includes(`<a href="${url('site')}" rel="noopener">Discord</a>`), `${item.file}: footer Discord`);
+  }
+  // The committed blog: every list carries the blogPagina invite and every article the blogArtigo one.
+  for (const p of blogGenerated.pages) {
+    const html = read(p.file);
+    if (p.kind === 'article') assert.ok(html.includes(`href="${url('blogArtigo')}"`) && html.includes(blogText[p.lang].discordArticle), `${p.file}: blogArtigo`);
+    else assert.ok(html.includes(`href="${url('blogPagina')}"`), `${p.file}: blogPagina`);
+  }
+  const site = makeSite({ 'pt/um-artigo': article(), 'en/an-article': article({ title: 'Test title', description: 'Test description.' }) });
+  try {
+    assert.ok(site.generate().ok);
+    for (const [index, post, lang] of [['blog/index.html', 'blog/um-artigo/index.html', 'pt'], ['en/blog/index.html', 'en/blog/an-article/index.html', 'en']]) {
+      const list = site.read(index);
+      assert.ok(list.includes(`href="${url('blogPagina')}"`) && list.includes(blogText[lang].side.discord[0]), `${index}: blogPagina`);
+      assert.ok(!list.includes(url('blogArtigo')), `${index}: no article invite`);
+      const html = site.read(post);
+      const line = html.indexOf(`href="${url('blogArtigo')}"`);
+      assert.ok(line > html.indexOf('class="post-cta"') && html.includes(blogText[lang].discordArticle), `${post}: blogArtigo after the Daily card`);
+      assert.ok(!html.slice(0, html.indexOf('<footer>')).includes(url('blogPagina')), `${post}: no list invite`);
+    }
+    assert.ok(site.read('blog/categoria/ciencia/index.html').includes(`href="${url('blogPagina')}"`));
+    const env = { ...process.env }; delete env.MELBEES_DISCORD_PENDENTE_OK;
+    const placeholder = Object.values(discordInvites).some(code => code.startsWith('PENDENTE'));
+    let refused = '';
+    try { execFileSync(process.execPath, ['_fonte/gerar.mjs'], { cwd: site.dir, encoding: 'utf8', stdio: 'pipe', env }); } catch (e) { refused = String(e.stderr); }
+    if (placeholder) assert.match(refused, /discordInvites\.\w+ em _fonte\/site\.mjs ainda é PENDENTE/);
+    else assert.equal(refused, '');
+  } finally { site.cleanup(); }
+  for (const text of languages.flatMap(l => [blogText[l].discordArticle, ...blogText[l].side.discord])) assert.doesNotMatch(text, bannedCopy);
 });

@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape } from './site.mjs';
+import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites } from './site.mjs';
+
 import { renderBoards } from './tabuleiros.mjs';
 import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, feedPath, homeBlog } from './blog.mjs';
 
+// No page is rendered with a placeholder Discord invite unless MELBEES_DISCORD_PENDENTE_OK says so.
+checkDiscordInvites();
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const write = (p, text) => { const dest = path.join(root, p); fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, text.replaceAll('\r\n', '\n'), 'utf8'); };
@@ -39,7 +42,7 @@ function shell({ lang, title, description, canonical, alternates, robots = '', a
   const menu = partial('menu', { links: links(headerFor(lang), lang) });
   const languageLinks = languages.map(l => `<a data-idioma="${l}" lang="${htmlLang[l]}" hreflang="${htmlLang[l]}" href="${langHrefs[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('');
   const header = partial('header', { home: byId.home.paths[lang], menu, languageLabel: t.language, languages: languageLinks, close: t.close });
-  const footer = partial('footer', { footerLabel: t.footer, links: links([...menuFor(lang), 'termos'], lang) });
+  const footer = partial('footer', { footerLabel: t.footer, links: links([...menuFor(lang), 'termos'], lang) + `<a href="${discordUrl('site')}" rel="noopener">Discord</a>` });
   return `<!doctype html>\n<html lang="${htmlLang[lang]}" data-idioma="${lang}">\n<head>\n${head}${refresh}\n</head>\n<body>\n${header}<main>\n${body}\n</main>\n${footer}${redirectScript}\n</body>\n</html>\n`;
 }
 function renderBlogPage(page) {

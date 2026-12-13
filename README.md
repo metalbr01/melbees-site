@@ -18,6 +18,12 @@ O carimbo é `<git-common-dir>/ship-stamps/<sha>.json` (sha e árvore). `tools/h
 
 O claude2-plus (modo escrita, conta 3) aceita worktrees deste repo quando o `core.hooksPath` está ligado e a guarda recusa um push sem carimbo.
 
+## Discord da marca (convites por lugar)
+
+O servidor Discord da Melbees tem um convite próprio por lugar, para o Discord contar de onde vem cada entrada. Os códigos ficam num registro só, `discordInvites` em `_fonte/site.mjs` (a URL é `https://discord.gg/<código>`): `site` vai no link "Discord" do rodapé de todas as páginas, `blogPagina` no item "Converse com a turma no Discord" da coluna lateral do índice, das categorias e da paginação do blog, e `blogArtigo` na linha "Gostou? Comente com a turma no Discord da Melbees." do pé de cada artigo (depois do cartão do Diário, antes de "Continue lendo"). Os textos nos quatro idiomas estão em `blogText` (`side.discord` e `discordArticle`).
+
+Enquanto um código começar com `PENDENTE`, `node _fonte/gerar.mjs` para com uma mensagem que diz qual chave trocar, e o ship falha junto. Para gerar mesmo assim, defina `MELBEES_DISCORD_PENDENTE_OK=1` (no PowerShell, `$env:MELBEES_DISCORD_PENDENTE_OK=1`). Os testes definem essa variável em `tests/helpers.mjs`, e um teste confere que o gerador recusa o placeholder sem ela. Para trocar: cole só o código de cada convite (o que vem depois de `https://discord.gg/`) no lugar de `PENDENTE_SITE`, `PENDENTE_BLOG_PAGINA` e `PENDENTE_BLOG_ARTIGO`, rode o gerador e commite os HTMLs.
+
 ## Blog
 
 Artigos em `_fonte/conteudo/<idioma>/blog/<slug>.html`. O nome do arquivo é o slug da URL (`a-z`, `0-9` e hífen; não pode ser `feed`, `index`, `categoria`, `category`, `categorie`, `pagina` nem `page`). O arquivo tem um cabeçalho e, depois dele, o corpo em HTML. Pt e en publicam em `/blog/` e `/en/blog/`; es e fr funcionam com a mesma estrutura assim que houver um artigo publicado no idioma (nomes e slugs das categorias já existem nos quatro idiomas).

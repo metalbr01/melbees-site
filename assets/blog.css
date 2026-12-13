@@ -124,6 +124,9 @@
 .post-cta p{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.25;color:#FFF3D6}
 .post-cta .cta{margin-top:14px}
 .post-cta .btn{background:var(--honey);color:#2E1F0A}
+.post-discord{margin-top:16px;padding:16px 22px;border-radius:22px;background:var(--honey-wash)}
+.post-discord p{margin:0;font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.3}
+.post-discord a{color:var(--ink)}
 .cta-mel{position:absolute;left:18px;bottom:0;width:auto;height:150px}
 /* keep reading */
 .mais{max-width:1040px;margin:48px auto 0}
@@ -168,7 +171,7 @@
 }
 @media(max-width:480px){.video-icon{width:64px;height:72px;margin:-36px 0 0 -32px}.video-icon::after{left:25px;top:23px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-@media print{.vbox,.post-cta,.pager,.blog-rss,.filtros,.cast,.host{display:none!important}}
+@media print{.vbox,.post-cta,.post-discord,.pager,.blog-rss,.filtros,.cast,.host{display:none!important}}
 /* index with a side column of games (the width of a wide screen is used, not left blank) */
 .band .wrap,.blog .idx{max-width:1360px}
 .idx-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
