@@ -56,7 +56,7 @@ export const formatDate = (iso, lang) => {
 // Discord server of the Melbees brand (epic Melbees_Marketing#85, issue #89): one invite per place, so the server counts
 // where each join came from. Only the code goes here; the URL is https://discord.gg/<code>. While a code still starts with
 // PENDENTE the generator stops, unless MELBEES_DISCORD_PENDENTE_OK is set (the tests set it).
-export const discordInvites = { site: 'PENDENTE_SITE', blogArtigo: 'PENDENTE_BLOG_ARTIGO', blogPagina: 'PENDENTE_BLOG_PAGINA' };
+export const discordInvites = { site: 'ugCsruEK4Y', blogArtigo: 'YRYPS2keC3', blogPagina: '9e6cJhyGyN' };
 export const discordUrl = place => `https://discord.gg/${discordInvites[place]}`;
 export function checkDiscordInvites(env = process.env) {
   for (const [place, code] of Object.entries(discordInvites)) {
