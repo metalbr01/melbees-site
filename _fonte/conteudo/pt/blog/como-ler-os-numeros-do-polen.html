@@ -2,11 +2,12 @@
 titulo: Como ler os números do Pólen no Melbees: guia do iniciante
 descricao: Aprenda a ler os números do Pólen no Melbees, o que o zero significa, como combinar ou descartar uma letra e um exercício com resposta para treinar.
 publicado: 2026-11-22
-atualizado: 2026-11-22
+atualizado: 2026-12-14
 categorias: puzzle
 balao: O número conta as letras certas entre os vizinhos.
 galeria: passo-2.webp|Tela do Desafio diário mostrando um número 1 de Pólen, com os hexágonos vizinhos marcados; passo-3.webp|Tela do Desafio diário com um zero de Pólen, cujos vizinhos o jogo abre sozinho; passo-4.webp|Favo do Desafio diário com letras marcadas por flores e o contador de pétalas
 traducao: en/how-to-read-the-pollen-numbers
+autor: Melbees Dev
 estado: publicado
 ---
 <p>O Melbees é uma Forca com a lógica do Campo Minado, jogada num favo de mel. Em vez de adivinhar a palavra letra por letra, você olha para os hexágonos, lê os números e vai deduzindo o que cabe e o que não cabe. Quem chega agora costuma travar numa pergunta: <strong>o que significam os números que aparecem no favo?</strong> Eles se chamam números de Pólen, e entender o Pólen é entender o jogo.</p>
@@ -36,6 +37,18 @@ estado: publicado
 </details>
 <p>Esse tipo de dedução, ligar um número a outro e eliminar o que sobra, é a base de todo favo. Quanto mais números você cruza, menos aposta precisa fazer, e o Desafio fica um quebra-cabeça de raciocínio mais do que de sorte.</p>
 
+<h2>Um favo de verdade, passo a passo</h2>
+<p>No favo de verdade, a jogada boa quase sempre sai de dois números lidos juntos. Um caso que aparece toda hora: o hexágono P mostra 1 e tem só dois vizinhos fechados, A e B. O hexágono Q, ao lado, também mostra 1 e tem três vizinhos fechados: A, B e C. Nenhum vizinho aberto dos dois tem flor.</p>
+<ol>
+<li>P sozinho não decide nada. A letra certa dele está em A ou em B.</li>
+<li>Só que A e B também são vizinhos de Q. A letra que P garante já entra na conta de Q.</li>
+<li>O 1 de Q está preenchido, então C é letra errada: Descartar.</li>
+<li>A e B ficam para depois. Quando outro número, ou a palavra com lacunas, decidir um dos dois, o outro sai junto.</li>
+</ol>
+<p>Agora a armadilha. Com dois toques num número aberto, <strong>Revelar vizinhos</strong> abre de uma vez todos os vizinhos fechados dele, com a mesma ação, pelo mesmo custo de abrir um por um. Em Q, Descartar os três erra uma letra certa e custa uma pétala. Revelar vizinhos é para o número cheio, aquele em que todo vizinho fechado pede a mesma resposta. Para hipóteses, use as marcas ✓ e ✕: são de graça e não abrem nada. Se a palavra puxa para A, marque A com ✓ e espere outro número confirmar.</p>
+<p>Último detalhe: o meio do favo. As letras raras moram lá, cada uma numa casa só, da cor do pólen, que vale para todos os Segredos. Se a letra está em pelo menos um deles, ela é certa e preenche todos os que a têm. Só que muitas vezes ela não está em nenhum, e o número que aparece pode chegar a 6. Entre no meio quando os números em volta apontarem para ele.</p>
+<p>As quatro regras, com favos resolvidos, estão na <a href="/secret-of-bees/estrategia/">estratégia do Melbees</a>, e a regra inteira cabe em <a href="/secret-of-bees/como-jogar/">como jogar</a>. Para treinar só a lógica, use o <a href="/blog/como-jogar-campo-minado/">guia do Campo Minado</a>. Para a parte da Forca, veja as <a href="/blog/letras-mais-comuns-na-forca/">letras mais comuns na Forca</a>.</p>
+
 <h2>Por onde começar</h2>
 <ul>
 <li>Escolha o nível Iniciante: uma palavra e um favo pequeno, bom para pegar o jeito.</li>
@@ -43,4 +56,4 @@ estado: publicado
 <li>Leia os números juntos, nunca um de cada vez.</li>
 <li>Descarte com segurança o que a conta de um número já eliminou.</li>
 </ul>
-<p>O Desafio diário do Melbees é grátis no navegador, em <a href="https://daily.melbees.games/">daily.melbees.games</a>. Tem uma partida nova todo dia, e a regra é essa que você acabou de ler.</p>
+<p>O Desafio diário do Melbees é grátis no navegador, em <a href="https://diario.melbees.games/">diario.melbees.games</a>. Tem uma partida nova todo dia, e a regra é essa que você acabou de ler.</p>

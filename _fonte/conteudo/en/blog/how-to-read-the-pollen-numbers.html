@@ -2,12 +2,13 @@
 titulo: How to read the Pollen numbers in Melbees: a beginner's guide
 descricao: Learn how to read the Pollen numbers in Melbees, what zero means, how to match or discard a letter, and try a short logic exercise with the answer.
 publicado: 2026-11-22
-atualizado: 2026-11-22
+atualizado: 2026-12-14
 categorias: puzzle
 balao: The number counts the right letters among its neighbours.
 video: rDFPpxo06UY
 galeria: step-2.webp|Daily Challenge screen showing a Pollen number 1 with its neighbouring hexes marked; step-3.webp|Daily Challenge screen with a Pollen zero whose neighbours the game opens by itself; step-4.webp|Daily Challenge honeycomb with letters marked by flowers and the petal counter
 traducao: pt/como-ler-os-numeros-do-polen
+autor: Melbees Dev
 estado: publicado
 ---
 <p>Melbees is a word puzzle with Minesweeper logic and a little Hangman, played on a honeycomb. Instead of guessing the word one letter at a time, you look at the hexes, read the numbers and work out what fits and what does not. Newcomers usually get stuck on one question: <strong>what do the numbers on the honeycomb mean?</strong> They are called Pollen numbers, and understanding Pollen is understanding the whole game.</p>
@@ -36,6 +37,13 @@ estado: publicado
 <p>The 1 is already "used up" by X. So Y and Z do not hold a letter of the word and can be discarded.</p>
 </details>
 <p>That kind of deduction, linking one number to another and removing what is left, is the base of every honeycomb. The more numbers you cross-check, the fewer bets you need, and the Daily becomes more of a reasoning puzzle than a game of luck.</p>
+
+<h2>A honeycomb step by step: two numbers at once</h2>
+<p>One number rarely decides anything. Two numbers side by side often do. At the start of a phase, part of the honeycomb is already open with zeros. On the edge of that clearing sit a 1 and a 2 that touch, with no flower next to either. The 1 has two closed neighbours, P and Q. The 2 touches P and Q as well, plus one more closed hex, R.</p>
+<p>Read them together. The 1 says exactly one of P and Q is right, you just don't know which. For the 2, that pair is worth exactly 1, so its second right letter can only be R. Match R. That is rule 4 of our <a href="/en/secret-of-bees/strategy/">strategy guide</a>, and the same trick behind the <a href="/en/blog/how-to-play-minesweeper/">patterns of classic Minesweeper</a>.</p>
+<p>R opens as a flower. Say another open 1 touches R plus three closed hexes. That 1 is full: R already fills it, so the other three are wrong letters. Double-tap the 1 and use <strong>Reveal neighbors</strong> with Discard. It opens all three at once, at the same cost as opening them one by one, and each one shows a new number to read.</p>
+<p>Then the middle. The rare hex in the middle is pollen-coloured and counts for every Secret at once: its letter is right if it is in at least one Secret, and it fills in every Secret that has it. A hit there moves several words forward. A miss shows a number that can go as high as 6. So check the words with blanks before you bet. The common letters sit on the outside, once per Secret in that Secret's colour, which is why <a href="/en/blog/hangman-most-common-letters/">the most common letters in Hangman</a> send you to the outer hexes first and the middle last.</p>
+<p>When nothing decides, don't spend a petal to hold a thought. The ✓ and ✕ marks are free: put ✓ on P and ✕ on Q as a hypothesis and check whether the numbers around them still add up. A mark opens nothing. Every action is on the <a href="/en/secret-of-bees/how-to-play/">How to play</a> page.</p>
 
 <h2>Where to start</h2>
 <ul>

@@ -3,61 +3,74 @@
     "title": "Melbees",
     "styles": "",
     "description": "Aprenda a jogar Melbees, leia o Pólen com estratégia, imprima os seis desafios do Favo de papel e use o jogo em sala de aula.",
-    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Aprenda, pratique e leve para a sala de aula</h2><p>O Melbees cabe numa frase: em cada hexágono você combina ou descarta a letra, o número de Pólen conta as letras certas entre os vizinhos, e um erro custa uma pétala. Para ir além da frase:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/como-jogar/\">Como jogar.</a></strong> O Desafio diário, o favo, o que o número diz, as pétalas e o que muda de um dia para o outro. Comece pelo Iniciante: uma palavra, um favo pequeno.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/estrategia/\">Estratégia.</a></strong> Raciocínios do mais simples ao mais fino, com três exemplos resolvidos passo a passo em favos reais do jogo.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/desafios/\">Desafios para imprimir.</a></strong> Seis favos do Favo de papel, com palavras de Português, Geografia e Literatura, e gabarito.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/professores/\">Para professores.</a></strong> Uma atividade de 10 a 20 minutos, por aluno ou em dupla, que junta vocabulário e raciocínio. O gabarito traz a definição de cada palavra, para a conversa depois.</li><li><strong><a class=\"keep-src\" href=\"/ferramentas/campo-minado/\">Campo Minado.</a></strong> Jogue o clássico de lógica no navegador, com dicas explicadas do Hug.</li></ul></div></section>"
+    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Aprenda, pratique e leve para a sala de aula</h2><p>O Melbees cabe numa frase: em cada hexágono você combina ou descarta a letra, o número de Pólen conta as letras certas entre os vizinhos, e um erro custa uma pétala. Para ir além da frase:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/como-jogar/\">Como jogar.</a></strong> O Desafio diário, o favo, o que o número diz, as pétalas e o que muda de um dia para o outro. Comece pelo Iniciante: uma palavra, um favo pequeno.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/estrategia/\">Estratégia.</a></strong> Raciocínios do mais simples ao mais fino, com três exemplos resolvidos passo a passo em favos reais do jogo.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/desafios/\">Desafios para imprimir.</a></strong> Seis favos do Favo de papel, com palavras de Português, Geografia e Literatura, e gabarito.</li><li><strong><a class=\"keep-src\" href=\"/secret-of-bees/professores/\">Para professores.</a></strong> Uma atividade de 10 a 20 minutos, por aluno ou em dupla, que junta vocabulário e raciocínio. O gabarito traz a definição de cada palavra, para a conversa depois.</li><li><strong><a class=\"keep-src\" href=\"/ferramentas/campo-minado/\">Campo Minado.</a></strong> Jogue o clássico de lógica no navegador, com dicas explicadas do Hug.</li></ul></div></section>",
+    "seoTitle": "Melbees: Forca com Campo Minado num favo de mel, grátis no navegador"
   },
   "home/en": {
     "title": "Melbees",
     "styles": "",
     "description": "Learn to play Melbees, read Pollen with strategy, print the six Paper Honeycomb challenges and use the game in the classroom.",
-    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Learn, practice and bring it to the classroom</h2><p>Melbees fits in one sentence: on each hex you match or discard the letter, the Pollen number counts the right letters among its neighbors, and a mistake costs a petal. To go beyond that sentence:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/how-to-play/\">How to play.</a></strong> The Daily Challenge, the honeycomb, what the number tells you, petals and what changes from one day to the next. Start with Beginner: one word, a small honeycomb.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/strategy/\">Strategy.</a></strong> Reasoning from the simplest to the subtlest, with three examples solved step by step on real game honeycombs.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/puzzles/\">Printable challenges.</a></strong> Six Paper Honeycomb boards, with Language Arts, Geography and Literature words, and an answer key.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/professores/\">For teachers.</a></strong> A 10- to 20-minute activity, per student or in pairs, that brings vocabulary and reasoning together. The answer key has each word's definition, for the discussion afterward.</li><li><strong><a class=\"keep-src\" href=\"/en/tools/minesweeper/\">Minesweeper.</a></strong> Play the classic logic game in your browser, with explained hints from Hug.</li></ul></div></section>"
+    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Learn, practice and bring it to the classroom</h2><p>Melbees fits in one sentence: on each hex you match or discard the letter, the Pollen number counts the right letters among its neighbors, and a mistake costs a petal. To go beyond that sentence:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/how-to-play/\">How to play.</a></strong> The Daily Challenge, the honeycomb, what the number tells you, petals and what changes from one day to the next. Start with Beginner: one word, a small honeycomb.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/strategy/\">Strategy.</a></strong> Reasoning from the simplest to the subtlest, with three examples solved step by step on real game honeycombs.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/puzzles/\">Printable challenges.</a></strong> Six Paper Honeycomb boards, with Language Arts, Geography and Literature words, and an answer key.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/professores/\">For teachers.</a></strong> A 10- to 20-minute activity, per student or in pairs, that brings vocabulary and reasoning together. The answer key has each word's definition, for the discussion afterward.</li><li><strong><a class=\"keep-src\" href=\"/en/tools/minesweeper/\">Minesweeper.</a></strong> Play the classic logic game in your browser, with explained hints from Hug.</li></ul></div></section>",
+    "seoTitle": "Melbees: Hangman meets Minesweeper on a honeycomb, free in your browser"
   },
   "home/es": {
     "title": "Melbees",
     "styles": "",
     "description": "Aprende a jugar Melbees, lee el Polen con estrategia, imprime los seis desafíos del Panal de papel y usa el juego en el aula.",
-    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Aprende, practica y llévalo al aula</h2><p>Melbees cabe en una frase: en cada hexágono combinas o descartas la letra, el número de Polen cuenta las letras correctas entre los vecinos, y un error cuesta un pétalo. Para ir más allá de la frase:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/como-jugar/\">Cómo jugar.</a></strong> El Desafío diario, el panal, lo que dice el número, los pétalos y lo que cambia de un día a otro. Empieza por Principiante: una palabra, un panal pequeño.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/estrategia/\">Estrategia.</a></strong> Razonamientos del más simple al más fino, con tres ejemplos resueltos paso a paso en panales reales del juego.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/desafios/\">Desafíos para imprimir.</a></strong> Seis panales del Panal de papel, con palabras de Portugués, Geografía y Literatura, y solucionario.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/professores/\">Para docentes.</a></strong> Una actividad de 10 a 20 minutos, individual o en pareja, que une vocabulario y razonamiento. El solucionario trae la definición de cada palabra, para conversar después.</li><li><strong><a class=\"keep-src\" href=\"/es/herramientas/buscaminas/\">Buscaminas.</a></strong> Juega el clásico juego de lógica en el navegador, con pistas explicadas de Hug.</li></ul></div></section>"
+    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Aprende, practica y llévalo al aula</h2><p>Melbees cabe en una frase: en cada hexágono combinas o descartas la letra, el número de Polen cuenta las letras correctas entre los vecinos, y un error cuesta un pétalo. Para ir más allá de la frase:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/como-jugar/\">Cómo jugar.</a></strong> El Desafío diario, el panal, lo que dice el número, los pétalos y lo que cambia de un día a otro. Empieza por Principiante: una palabra, un panal pequeño.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/estrategia/\">Estrategia.</a></strong> Razonamientos del más simple al más fino, con tres ejemplos resueltos paso a paso en panales reales del juego.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/desafios/\">Desafíos para imprimir.</a></strong> Seis panales del Panal de papel, con palabras de Portugués, Geografía y Literatura, y solucionario.</li><li><strong><a class=\"keep-src\" href=\"/es/secret-of-bees/professores/\">Para docentes.</a></strong> Una actividad de 10 a 20 minutos, individual o en pareja, que une vocabulario y razonamiento. El solucionario trae la definición de cada palabra, para conversar después.</li><li><strong><a class=\"keep-src\" href=\"/es/herramientas/buscaminas/\">Buscaminas.</a></strong> Juega el clásico juego de lógica en el navegador, con pistas explicadas de Hug.</li></ul></div></section>",
+    "seoTitle": "Melbees: Ahorcado con Buscaminas en un panal, gratis en el navegador"
   },
   "home/fr": {
     "title": "Melbees",
     "styles": "",
     "description": "Apprenez à jouer à Melbees, lisez le Pollen en stratège, imprimez les six défis du Rayon de papier et utilisez le jeu en classe.",
-    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Apprendre, s'entraîner et l'emmener en classe</h2><p>Melbees tient en une phrase : sur chaque hexagone, vous associez ou écartez la lettre, le nombre de Pollen compte les bonnes lettres parmi les voisins, et une erreur coûte un pétale. Pour aller plus loin :</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/comment-jouer/\">Comment jouer.</a></strong> Le Défi du jour, le rayon, ce que dit le nombre, les pétales et ce qui change d'un jour à l'autre. Commencez par Débutant : un mot, un petit rayon.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/strategie/\">Stratégie.</a></strong> Des raisonnements du plus simple au plus fin, avec trois exemples résolus pas à pas sur de vrais rayons du jeu.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/defis/\">Défis à imprimer.</a></strong> Six rayons du Rayon de papier, avec des mots de portugais, de géographie et de littérature, et le corrigé.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/professores/\">Pour les enseignants.</a></strong> Une activité de 10 à 20 minutes, en solo ou en binôme, qui mêle vocabulaire et raisonnement. Le corrigé donne la définition de chaque mot, pour en discuter ensuite.</li><li><strong><a class=\"keep-src\" href=\"/fr/outils/demineur/\">Démineur.</a></strong> Jouez au classique de logique dans le navigateur, avec les indices expliqués de Hug.</li></ul></div></section>"
+    "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Apprendre, s'entraîner et l'emmener en classe</h2><p>Melbees tient en une phrase : sur chaque hexagone, vous associez ou écartez la lettre, le nombre de Pollen compte les bonnes lettres parmi les voisins, et une erreur coûte un pétale. Pour aller plus loin :</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/comment-jouer/\">Comment jouer.</a></strong> Le Défi du jour, le rayon, ce que dit le nombre, les pétales et ce qui change d'un jour à l'autre. Commencez par Débutant : un mot, un petit rayon.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/strategie/\">Stratégie.</a></strong> Des raisonnements du plus simple au plus fin, avec trois exemples résolus pas à pas sur de vrais rayons du jeu.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/defis/\">Défis à imprimer.</a></strong> Six rayons du Rayon de papier, avec des mots de portugais, de géographie et de littérature, et le corrigé.</li><li><strong><a class=\"keep-src\" href=\"/fr/secret-of-bees/professores/\">Pour les enseignants.</a></strong> Une activité de 10 à 20 minutes, en solo ou en binôme, qui mêle vocabulaire et raisonnement. Le corrigé donne la définition de chaque mot, pour en discuter ensuite.</li><li><strong><a class=\"keep-src\" href=\"/fr/outils/demineur/\">Démineur.</a></strong> Jouez au classique de logique dans le navigateur, avec les indices expliqués de Hug.</li></ul></div></section>",
+    "seoTitle": "Melbees : le Pendu rencontre le Démineur sur un rayon de miel"
   },
   "jogo/pt": {
     "title": "Melbees: The Secret of Bees",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Melbees: The Secret of Bees, o jogo de palavras e lógica num favo de mel"
   },
   "jogo/en": {
     "title": "Melbees: The Secret of Bees",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Melbees: The Secret of Bees, the word and logic game on a honeycomb"
   },
   "jogo/es": {
     "title": "Melbees: The Secret of Bees",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Melbees: The Secret of Bees, el juego de palabras y lógica en un panal"
   },
   "jogo/fr": {
     "title": "Melbees: The Secret of Bees",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Melbees: The Secret of Bees, le jeu de mots et de logique sur un rayon de miel"
   },
   "professores/pt": {
     "title": "Favo de papel: 6 desafios para imprimir · Melbees",
-    "styles": "\n.sheet{border-radius:10px;border:1px solid var(--border);box-shadow:0 1px 2px rgba(46,31,10,.08),0 10px 28px rgba(46,31,10,.16);background:#fff;max-width:380px;justify-self:center}\n.note{font-size:14px;color:var(--ink3);margin-top:14px}\n.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.list li{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;color:var(--ink2)}\n.list b{color:var(--ink);font-family:var(--font-display);font-size:19px;display:block}\n.dots{color:var(--honey-deep);letter-spacing:.12em}\n@media (max-width:720px){.list{grid-template-columns:minmax(0,1fr)}.sheet{max-width:300px}}\n"
+    "styles": "\n.sheet{border-radius:10px;border:1px solid var(--border);box-shadow:0 1px 2px rgba(46,31,10,.08),0 10px 28px rgba(46,31,10,.16);background:#fff;max-width:380px;justify-self:center}\n.note{font-size:14px;color:var(--ink3);margin-top:14px}\n.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n.list li{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;color:var(--ink2)}\n.list b{color:var(--ink);font-family:var(--font-display);font-size:19px;display:block}\n.dots{color:var(--honey-deep);letter-spacing:.12em}\n@media (max-width:720px){.list{grid-template-columns:minmax(0,1fr)}.sheet{max-width:300px}}\n",
+    "seoTitle": "Melbees para professores: Favo de papel, 6 desafios para imprimir"
   },
   "speedrun/pt": {
     "title": "Melbees: The Secret of Bees · Speedrun",
-    "styles": "\n/* speedrun page only */\n.note{margin-top:14px;font-size:15px;color:var(--ink3);max-width:68ch}\n.clock{max-width:68ch;color:var(--ink2)}\n.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.cats .card p{color:var(--ink2);margin-top:8px;font-size:16px}\n.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey-wash);border-radius:999px;padding:2px 10px;margin-bottom:8px}\n.rules{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px}\n.rules li{margin:6px 0}\n.rules b{color:var(--ink)}\n.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}\n.goal-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}\n.goal{font-family:ui-monospace,\"Cascadia Mono\",Consolas,monospace;font-size:15px;line-height:1.5;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}\n.side p{color:var(--ink2);font-size:16px;margin-top:14px}\n.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.files a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}\n.files a:hover{border-color:var(--border2);background:var(--surface2)}\n.files b{font-family:var(--font-display);font-size:20px;font-weight:700}\n.files a>span{font-size:14px;color:var(--ink3)}\n@media (max-width:820px){\n  .cats,.daily{grid-template-columns:1fr}\n  .files{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n"
+    "styles": "\n/* speedrun page only */\n.note{margin-top:14px;font-size:15px;color:var(--ink3);max-width:68ch}\n.clock{max-width:68ch;color:var(--ink2)}\n.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.cats .card p{color:var(--ink2);margin-top:8px;font-size:16px}\n.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey-wash);border-radius:999px;padding:2px 10px;margin-bottom:8px}\n.rules{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px}\n.rules li{margin:6px 0}\n.rules b{color:var(--ink)}\n.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}\n.goal-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}\n.goal{font-family:ui-monospace,\"Cascadia Mono\",Consolas,monospace;font-size:15px;line-height:1.5;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}\n.side p{color:var(--ink2);font-size:16px;margin-top:14px}\n.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.files a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}\n.files a:hover{border-color:var(--border2);background:var(--surface2)}\n.files b{font-family:var(--font-display);font-size:20px;font-weight:700}\n.files a>span{font-size:14px;color:var(--ink3)}\n@media (max-width:820px){\n  .cats,.daily{grid-template-columns:1fr}\n  .files{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n",
+    "seoTitle": "Speedrun de Melbees: The Secret of Bees, regras e categorias"
   },
   "speedrun/en": {
     "title": "Melbees: The Secret of Bees · Speedrun",
-    "styles": "\n/* speedrun page only */\n.note{margin-top:14px;font-size:15px;color:var(--ink3);max-width:68ch}\n.clock{max-width:68ch;color:var(--ink2)}\n.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.cats .card p{color:var(--ink2);margin-top:8px;font-size:16px}\n.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey-wash);border-radius:999px;padding:2px 10px;margin-bottom:8px}\n.rules{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px}\n.rules li{margin:6px 0}\n.rules b{color:var(--ink)}\n.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}\n.goal-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}\n.goal{font-family:ui-monospace,\"Cascadia Mono\",Consolas,monospace;font-size:15px;line-height:1.5;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}\n.side p{color:var(--ink2);font-size:16px;margin-top:14px}\n.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.files a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}\n.files a:hover{border-color:var(--border2);background:var(--surface2)}\n.files b{font-family:var(--font-display);font-size:20px;font-weight:700}\n.files a>span{font-size:14px;color:var(--ink3)}\n@media (max-width:820px){\n  .cats,.daily{grid-template-columns:1fr}\n  .files{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n"
+    "styles": "\n/* speedrun page only */\n.note{margin-top:14px;font-size:15px;color:var(--ink3);max-width:68ch}\n.clock{max-width:68ch;color:var(--ink2)}\n.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.cats .card p{color:var(--ink2);margin-top:8px;font-size:16px}\n.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--honey-ink);background:var(--honey-wash);border-radius:999px;padding:2px 10px;margin-bottom:8px}\n.rules{margin:12px 0 0;padding-left:20px;color:var(--ink2);font-size:16px}\n.rules li{margin:6px 0}\n.rules b{color:var(--ink)}\n.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px;align-items:start}\n.goal-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}\n.goal{font-family:ui-monospace,\"Cascadia Mono\",Consolas,monospace;font-size:15px;line-height:1.5;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;color:var(--ink)}\n.side p{color:var(--ink2);font-size:16px;margin-top:14px}\n.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\n.files a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}\n.files a:hover{border-color:var(--border2);background:var(--surface2)}\n.files b{font-family:var(--font-display);font-size:20px;font-weight:700}\n.files a>span{font-size:14px;color:var(--ink3)}\n@media (max-width:820px){\n  .cats,.daily{grid-template-columns:1fr}\n  .files{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n",
+    "seoTitle": "Melbees: The Secret of Bees speedrun, rules and categories"
   },
   "imprensa/pt": {
     "title": "Melbees: The Secret of Bees · Press kit",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Kit de imprensa de Melbees: The Secret of Bees"
   },
   "imprensa/en": {
     "title": "Melbees: The Secret of Bees · Press kit",
-    "styles": ""
+    "styles": "",
+    "seoTitle": "Melbees: The Secret of Bees press kit"
   },
   "404/pt": {
     "title": "Melbees · 404",
@@ -93,7 +106,8 @@
   },
   "contato/pt": {
     "description": "Fale com a Melbee Games pelo contact@melbees.games: dúvidas sobre o jogo, palavras, privacidade, imprensa e escolas.",
-    "title": "Contato"
+    "title": "Contato",
+    "seoTitle": "Contato da Melbee Games"
   },
   "privacidade/pt": {
     "description": "O que a Política de Privacidade do Melbees: The Secret of Bees cobre e onde ler o texto completo, que é o que vale.",
@@ -121,7 +135,8 @@
   },
   "contato/en": {
     "description": "Reach Melbee Games at contact@melbees.games: questions about the game, words, privacy, press and schools.",
-    "title": "Contact"
+    "title": "Contact",
+    "seoTitle": "Contact Melbee Games"
   },
   "privacidade/en": {
     "description": "What the Melbees: The Secret of Bees Privacy Policy covers and where to read the full text, which is the version that applies.",
@@ -149,7 +164,8 @@
   },
   "contato/es": {
     "description": "Habla con Melbee Games en contact@melbees.games: dudas sobre el juego, palabras, privacidad, prensa y escuelas.",
-    "title": "Contacto"
+    "title": "Contacto",
+    "seoTitle": "Contacto de Melbee Games"
   },
   "privacidade/es": {
     "description": "Qué cubre la Política de Privacidad de Melbees: The Secret of Bees y dónde leer el texto completo, que es el que vale.",
@@ -177,7 +193,8 @@
   },
   "contato/fr": {
     "description": "Écrivez à Melbee Games à contact@melbees.games : questions sur le jeu, mots, confidentialité, presse et écoles.",
-    "title": "Contact"
+    "title": "Contact",
+    "seoTitle": "Contacter Melbee Games"
   },
   "privacidade/fr": {
     "description": "Ce que couvre la Politique de confidentialité de Melbees: The Secret of Bees, et où lire le texte complet, qui fait foi.",
@@ -206,5 +223,26 @@
     "title": "Démineur en ligne avec les indices de Hug",
     "styles": "",
     "description": "Jouez gratuitement au Démineur classique dans votre navigateur. Trois niveaux, un jeu de logique et les indices expliqués de Hug, le professeur de Melbees."
+  },
+  "professores/en": {
+    "seoTitle": "Melbees for teachers: Paper Honeycomb, 6 printable puzzles"
+  },
+  "professores/es": {
+    "seoTitle": "Melbees para docentes: Panal de papel, 6 desafíos para imprimir"
+  },
+  "professores/fr": {
+    "seoTitle": "Melbees pour les enseignants : Rayon de papier, 6 défis à imprimer"
+  },
+  "speedrun/es": {
+    "seoTitle": "Speedrun de Melbees: The Secret of Bees, reglas y categorías"
+  },
+  "speedrun/fr": {
+    "seoTitle": "Speedrun de Melbees: The Secret of Bees, règles et catégories"
+  },
+  "imprensa/es": {
+    "seoTitle": "Kit de prensa de Melbees: The Secret of Bees"
+  },
+  "imprensa/fr": {
+    "seoTitle": "Dossier de presse de Melbees: The Secret of Bees"
   }
 }

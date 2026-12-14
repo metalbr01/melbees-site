@@ -47,7 +47,7 @@ estado: rascunho
 ```
 
 - Uma chave por linha, no formato `chave: valor`. O valor vai até o fim da linha (pode ter `:`; não há valor em várias linhas nem aspas). Linhas em branco e linhas que começam com `#` são ignoradas.
-- `estado` é obrigatório: `rascunho` ou `publicado`. Rascunho nunca gera página, lista, item de RSS, entrada de sitemap nem link de tradução; ele só precisa ter o cabeçalho bem formado.
+- `estado` é obrigatório: `rascunho`, `publicado` ou `arquivado`. Rascunho nunca gera página, lista, item de RSS, entrada de sitemap nem link de tradução; ele só precisa ter o cabeçalho bem formado. Arquivado (Marketing#96, 14/12/2026) é o artigo que sai do índice sem quebrar o link já compartilhado: a página continua no mesmo endereço, valida como publicada, mas é `noindex`, não leva a tag do AdSense e fica fora do índice, das categorias, do RSS, do sitemap, do hreflang, da faixa da home e do "Continue lendo". Só existe num idioma que tem artigo publicado.
 - `titulo`, `descricao`, `publicado` e `categorias` são obrigatórios em artigo publicado. `atualizado` é opcional e, sem ele, vale a data de `publicado`; as duas datas aparecem sempre na página. As datas são `AAAA-MM-DD`, reais, e `atualizado` não pode ser anterior a `publicado`. Não há agendamento: `publicado` com data futura sai na hora.
 - `categorias` é uma lista separada por vírgula com ids do registro `blogCategories` em `_fonte/site.mjs`: `ciencia`, `educacao`, `cultura`, `puzzle`, `jogos`, `musical`, `news` (sem repetir). Um artigo pode ter várias: cada uma vira um selo, o artigo aparece na página de cada categoria, e a primeira dá a cor do cartão e do cabeçalho, o anfitrião (um diferente por categoria, decisão do Owner de 18/11/2026: Hug em ciência, Lil em educação, Flo em cultura, Dot em puzzle, Red em jogos, Mel em musical, Lum em news), o breadcrumb e a categoria canônica de "Continue lendo". O registro guarda nome e slug por idioma (pt, en, es e fr já preenchidos), cor de fundo e do selo, e o anfitrião. A chave antiga `serie` é recusada com uma mensagem que aponta `categorias`.
 - `balao` (opcional, 1 a 120 caracteres, texto simples) é a frase do balão do anfitrião no cabeçalho; sem ele não há balão. Passa pelo `bannedCopy`.
@@ -68,6 +68,22 @@ Os artigos `exemplo-de-artigo` (pt) e `example-blog-article` (en) são fixtures 
 ## Ferramenta: Campo Minado
 
 Página `campo-minado` (`/ferramentas/campo-minado/`, `/en/tools/minesweeper/`, `/es/herramientas/buscaminas/`, `/fr/outils/demineur/`), fora do menu principal; o link está na faixa lateral do blog e nos recursos da home. O jogo é `assets/campo-minado.js` (UMD: no navegador monta a interface em `#campo-minado`, no Node exporta o núcleo) com `assets/campo-minado.css`, carregados só nessa página (`assets` em `site.mjs`). O texto da página fica em `_fonte/conteudo/<idioma>/campo-minado.html`; os textos da interface e das dicas do Hug estão em `TEXT` no JS (lê `<html lang>`). `?seed=` e `?level=beginner|intermediate|advanced` reproduzem tabuleiros. A dica do Hug nunca confia em bandeiras: só prova por contagem, subconjunto e enumeração das formas da borda (com o total de minas quando exato), e `tests/campo-minado.test.mjs` confere cada afirmação contra os tabuleiros reais e contra todas as disposições possíveis em tabuleiros pequenos. Não há espaço de anúncio na página além da tag do AdSense que o gerador já põe.
+
+### Guia de SEO para artigo novo (Marketing#96, 14/12/2026)
+
+O AdSense recusou o melbees.games por "conteúdo de baixo valor" (06/11, 17/11, 04/12). Em 14/12 os artigos de onda longe do jogo
+(GTA VI, speedrun de outros jogos, Halloween, CCXP, Game Awards, datas) viraram `arquivado`. Todo artigo novo publicado segue:
+
+- **Assunto:** jogos de palavras, puzzles, vocabulário, abelhas e ciência do jogo, educação com o Melbees ou o próprio jogo. Pauta de
+  onda só se ligar ao jogo no texto; senão nasce `arquivado` (fica no ar para as redes, fora do índice).
+- **Profundidade:** 900 palavras ou mais de texto próprio (dado, exemplo resolvido, tabela, exercício com resposta em `<details>`).
+- **Cabeçalho:** `titulo` de 50 a 70 caracteres com a busca principal primeiro; `descricao` de 130 a 160; `autor: Melbees Dev`;
+  `traducao` quando houver o par pt/en; `atualizado` a cada mudança real.
+- **Links:** ao menos 3 internos no corpo (Como jogar, Estratégia, outro artigo), o Diário do idioma no corpo (pt
+  diario.melbees.games, en daily.melbees.games) e nenhum link para artigo arquivado.
+- **Página fixa:** mudou o texto, troque a data em `pageUpdated` (`_fonte/site.mjs`); ela é o `lastmod` do sitemap e o
+  `dateModified` dos dados estruturados. O `<title>` vem de `seoTitle` em `_fonte/metadata.json`, senão do `title` editorial.
+- **Depois do ship:** reenviar o sitemap pelo searchconsole da Platform (`list --what sitemaps` e o submit da versão).
 
 ### Chaves `destaque` e `autor` (22/11/2026)
 

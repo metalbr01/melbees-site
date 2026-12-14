@@ -6,7 +6,9 @@ import { origin, languages, htmlLang, labels, byId, filename, blogRoutes, blogCa
 
 export const PAGE_SIZE = 10;
 export const RSS_LIMIT = 50;
-export const STATES = ['rascunho', 'publicado'];
+// arquivado (Marketing#96, 14/12/2026): the page stays online for the links already shared, but it is noindex, carries no
+// ad, and is left out of every list, feed, sitemap, hreflang set and "keep reading" block.
+export const STATES = ['rascunho', 'publicado', 'arquivado'];
 const KEYS = new Set(['titulo', 'descricao', 'publicado', 'atualizado', 'categorias', 'balao', 'galeria', 'video', 'traducao', 'destaque', 'autor', 'estado']);
 const IMAGE_FILE = /^[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g)$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -106,8 +108,8 @@ export function parseArticle(source, { lang, slug, file }) {
     return { lang: m[1], slug: m[2] };
   });
   const article = { lang, slug, file, state: meta.estado, title: meta.titulo, description: meta.descricao, published: meta.publicado, updated: meta.atualizado, categories, balloon: meta.balao, gallery, video: meta.video, featured: meta.destaque === undefined ? undefined : Number(meta.destaque), author: meta.autor, translations, body };
-  if (meta.estado === 'publicado') {
-    for (const [key, value] of [['titulo', meta.titulo], ['descricao', meta.descricao], ['publicado', meta.publicado], ['categorias', categories.length]]) if (!value) fail(`${key} é obrigatório em artigo publicado`);
+  if (meta.estado === 'publicado' || meta.estado === 'arquivado') {
+    for (const [key, value] of [['titulo', meta.titulo], ['descricao', meta.descricao], ['publicado', meta.publicado], ['categorias', categories.length]]) if (!value) fail(`${key} é obrigatório em artigo ${meta.estado}`);
     if (!body) fail('o corpo está vazio');
     checkBody(body, fail);
     for (const [key, value] of [['titulo', meta.titulo], ['descricao', meta.descricao], ['autor', meta.autor || ''], ['balao', meta.balao || ''], ['galeria', meta.galeria || ''], ['corpo', body]]) { const hit = bannedCopy.exec(value); if (hit) fail(`${key} contém texto proibido (${hit[0]}); veja o README`); }
@@ -140,7 +142,7 @@ export function loadBlog(contentRoot, { pageSize = PAGE_SIZE } = {}) {
       all.push(parseArticle(fs.readFileSync(path.join(dir, name), 'utf8'), { lang, slug, file }));
     }
   }
-  for (const a of all) if (a.state === 'publicado') for (const g of a.gallery) {
+  for (const a of all) if (a.state !== 'rascunho') for (const g of a.gallery) {
     if (!fs.existsSync(path.join(contentRoot, '..', '..', 'assets', 'blog', a.slug, g.file))) throw new Error(`${a.file}: galeria "${g.file}" não existe em assets/blog/${a.slug}/`);
   }
   const byKey = new Map(all.map(a => [`${a.lang}/${a.slug}`, a]));
@@ -163,8 +165,9 @@ export function loadBlog(contentRoot, { pageSize = PAGE_SIZE } = {}) {
   }
   const inLang = Object.fromEntries(languages.map(l => [l, published.filter(a => a.lang === l).sort(byNewest)]));
   const inCategory = (lang, id) => inLang[lang].filter(a => a.categories.includes(id));
+  const archived = all.filter(a => a.state === 'arquivado').sort(byNewest);
   return {
-    pageSize, all, published: published.sort(byNewest), inLang, categoryIds: Object.keys(blogCategories),
+    pageSize, all, published: published.sort(byNewest), archived, inLang, categoryIds: Object.keys(blogCategories),
     langs: languages.filter(l => inLang[l].length),
     has: lang => inLang[lang].length > 0,
     inCategory,
@@ -205,6 +208,11 @@ export function planPages(blog) {
       kind: 'article', lang, article, path: articlePath(article),
       alternates: article.group.filter(m => m !== article).map(m => ({ lang: m.lang, path: articlePath(m) })), lastmod: article.updated, sitemap: true,
     });
+  }
+  // Archived articles keep their URL (no link shared on social media breaks), outside every list and index.
+  for (const article of blog.archived) {
+    if (!blog.has(article.lang)) throw new Error(`${article.file}: artigo arquivado num idioma sem artigo publicado`);
+    pages.push({ kind: 'article', lang: article.lang, article, path: articlePath(article), alternates: [], lastmod: article.updated, sitemap: false, archived: true });
   }
   for (const p of pages) p.file = filename(p.path);
   return pages;
@@ -266,10 +274,11 @@ function card(a, t) {
 }
 // Category buttons (Favo Vivo v3): "all" is a honey hexagon; every category shows the avatar of its host
 // (blogCategories[id].host, one per category: Hug, Lil, Flo, Dot, Red, Mel and Lum).
-function filters(lang, current, t) {
+function filters(blog, lang, current, t) {
   const item = (href, label, icon, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}><span class="av">${icon}</span><span class="fl">${escape(label)}</span></a>`;
   const all = item(indexPath(lang), t.allCategories, hexIcon('#F4B82E'), current === 'all');
-  const rest = Object.entries(blogCategories).map(([id, c]) => item(categoryPath(lang, id), c.name[lang], avatarImg(c.host), current === id));
+  // A category without a published article keeps its (noindex) page, but its button only shows on that page itself.
+  const rest = Object.entries(blogCategories).filter(([id]) => current === id || blog.inCategory(lang, id).length).map(([id, c]) => item(categoryPath(lang, id), c.name[lang], avatarImg(c.host), current === id));
   return `<nav class="filtros" aria-label="${t.categories}">${all}${rest.join('')}</nav>`;
 }
 function cta(lang, t) {
@@ -335,7 +344,7 @@ export function renderBody(blog, page) {
     const link = n => (isCategory ? categoryPath(lang, page.category, n) : indexPath(lang, n));
     const list = page.items.length ? `<ol class="cards">${page.items.map(a => card(a, t)).join('')}</ol>` : `<p class="vazio">${t.emptyCategory}</p>`;
     const trending = page.featured?.length ? `<section class="em-alta" aria-labelledby="em-alta-t"><h2 id="em-alta-t">${t.trending}</h2><ol class="cards">${page.featured.map(a => card(a, t)).join('')}</ol></section>` : '';
-    return `<div class="blog">${band(page, t, title)}<div class="wrap idx"><div class="idx-grid"><div class="idx-main">${filters(lang, isCategory ? page.category : 'all', t)}${trending}${list}${pagerNav(page, link, t)}${rss}</div>${sidebar(lang, t)}</div></div></div>`;
+    return `<div class="blog">${band(page, t, title)}<div class="wrap idx"><div class="idx-grid"><div class="idx-main">${filters(blog, lang, isCategory ? page.category : 'all', t)}${trending}${list}${pagerNav(page, link, t)}${rss}</div>${sidebar(lang, t)}</div></div></div>`;
   }
   const a = page.article;
   const c = firstCategory(a);
@@ -388,6 +397,8 @@ export function headParts(blog, page) {
 
 // RFC 822 date, fixed at noon GMT of the content date: deterministic and independent of the machine's time zone.
 const rfc822 = iso => new Date(`${iso}T12:00:00Z`).toUTCString();
+
+export { jsonScript };
 
 export function renderFeed(blog, lang) {
   const t = blogText[lang];

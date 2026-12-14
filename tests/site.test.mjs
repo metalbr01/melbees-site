@@ -10,7 +10,7 @@ import { origin, pages, byId, languages, htmlLang, labels, filename } from '../_
 import { centers } from '../_fonte/tabuleiros.mjs';
 import { root, read, generated, attrs, publicFiles, blogGenerated, article, makeSite } from './helpers.mjs';
 import { loadBlog, parseArticle, imageSources, PAGE_SIZE, STATES } from '../_fonte/blog.mjs';
-import { blogCategories, blogHosts, blogText, daily, bannedCopy, discordInvites } from '../_fonte/site.mjs';
+import { blogCategories, blogHosts, blogText, daily, bannedCopy, discordInvites, pageUpdated } from '../_fonte/site.mjs';
 const banned = /\u2014|adsense|destaque do google|loja em destaque|sem anúncios|sem chutar|feito no brasil|from brazil|nova temporada|\bwordle\b|\btermo\b|\bpr[eê]mios?\b|\bsorteios?\b|\bprizes?\b|\bsweepstakes?\b/iu;
 
 test('every published HTML page is covered, with shared navigation and privacy', () => {
@@ -474,12 +474,14 @@ test('blog: every fixed category has a page in a language with a blog; the empty
   assert.doesNotMatch(sitemap, /categoria\/(?:ciencia|educacao|cultura|musical)\/|category\/(?:science|education|culture|music|games)\//);
   assert.ok(sitemap.includes(`<loc>${origin}/blog/categoria/jogos/</loc>`) && sitemap.includes(`<loc>${origin}/blog/categoria/news/</loc>`));
   assert.ok(sitemap.includes(`<loc>${origin}/en/blog/category/puzzle/</loc>`));
-  // The filter buttons exist on index and category pages, link to all seven pages and mark the current one.
+  // The filter buttons exist on index and category pages, link only to the categories with a published article (an empty
+  // one shows only on its own page, Marketing#96) and mark the current one.
   const nav = /<nav class="filtros"[^>]*>([\s\S]*?)<\/nav>/.exec(pageOf(site, '/blog/'))[1];
-  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/blog/', ...ids.map(id => `/blog/categoria/${blogCategories[id].slug.pt}/`)]);
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/blog/', '/blog/categoria/jogos/', '/blog/categoria/news/']);
   assert.match(nav, /<a href="\/blog\/" aria-current="page">/);
   assert.match(/<nav class="filtros"[\s\S]*?<\/nav>/.exec(empty)[0], /<a href="\/blog\/categoria\/ciencia\/" aria-current="page">/);
-  assert.deepEqual(nav.match(/<span class="fl">[^<]*<\/span>/g).map(x => x.replace(/<[^>]+>/g, '')), ['Todas', 'Ciência', 'Educação', 'Cultura', 'Puzzle', 'Speedrun', 'Jogos', 'Musical', 'News']);
+  assert.deepEqual(nav.match(/<span class="fl">[^<]*<\/span>/g).map(x => x.replace(/<[^>]+>/g, '')), ['Todas', 'Jogos', 'News']);
+  assert.deepEqual([.../<nav class="filtros"[\s\S]*?<\/nav>/.exec(empty)[0].matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/blog/', '/blog/categoria/ciencia/', '/blog/categoria/jogos/', '/blog/categoria/news/']);
   // The language button of a category page goes to the same category in the other language.
   assert.match(empty, /<a data-idioma="en"[^>]*href="\/en\/blog\/category\/science\/"/);
   checkBlogPages(site);
@@ -514,12 +516,15 @@ test('blog: the category buttons and the article badges show the host avatar of 
   assert.deepEqual(hosts, { ciencia: 'hug', educacao: 'lil', cultura: 'flo', puzzle: 'dot', speedrun: 'pow', jogos: 'red', musical: 'mel', news: 'lum' });
   const site = build({ 'pt/a': article({ title: 'A', categories: 'ciencia, jogos, puzzle' }), 'en/b': article({ title: 'B', categories: 'jogos' }) });
   const avatars = part => [...part.matchAll(/<img src="\/assets\/blog\/hosts\/([a-z]+)-avatar\.webp" alt=""/g)].map(m => m[1]);
-  for (const urlPath of ['/blog/', '/blog/categoria/cultura/', '/en/blog/', '/en/blog/category/games/']) {
+  // Only the categories with a published article show a button, plus the current (empty) one: pt has Ciência, Puzzle and
+  // Jogos, en has Games, and pt Cultura is empty.
+  const visible = { '/blog/': ['hug', 'dot', 'red'], '/blog/categoria/cultura/': ['hug', 'flo', 'dot', 'red'], '/en/blog/': ['red'], '/en/blog/category/games/': ['red'] };
+  for (const [urlPath, expected] of Object.entries(visible)) {
     const nav = /<nav class="filtros"[^>]*>([\s\S]*?)<\/nav>/.exec(pageOf(site, urlPath))[1];
     const buttons = [...nav.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map(m => m[1]);
-    assert.equal(buttons.length, 9, urlPath);
+    assert.equal(buttons.length, expected.length + 1, urlPath);
     assert.match(buttons[0], /<svg class="hx"/, `${urlPath}: "all" keeps the honey hexagon`);
-    assert.deepEqual(buttons.slice(1).map(b => avatars(b)), Object.values(hosts).map(h => [h]), urlPath);
+    assert.deepEqual(buttons.slice(1).map(b => avatars(b)), expected.map(h => [h]), urlPath);
   }
   const chips = [...pageOf(site, '/blog/a/').matchAll(/<a class="chip" href="[^"]+">([\s\S]*?)<\/a>/g)].map(m => m[1]);
   assert.deepEqual(chips.map(c => avatars(c)), [['hug'], ['red'], ['dot']]);
@@ -701,16 +706,18 @@ test('blog: the committed articles have the decided categories, and never use th
 });
 
 test('blog: the three committed articles build when published and pass every page check', () => {
+  // The articles link to each other (Marketing#96), so the copy carries every committed article, pt and en, as committed.
   const files = {};
-  for (const slug of ['hug-abelhas-do-chao', 'enem-media-mediana-moda', 'desafie-um-amigo-ao-vivo']) files[`pt/${slug}`] = read(`_fonte/conteudo/pt/blog/${slug}.html`).replace('estado: rascunho', 'estado: publicado');
+  for (const lang of ['pt', 'en']) for (const name of fs.readdirSync(path.join(root, '_fonte/conteudo', lang, 'blog'))) files[`${lang}/${name.slice(0, -5)}`] = read(`_fonte/conteudo/${lang}/blog/${name}`);
+  for (const slug of ['hug-abelhas-do-chao', 'enem-media-mediana-moda', 'desafie-um-amigo-ao-vivo']) files[`pt/${slug}`] = files[`pt/${slug}`].replace('estado: rascunho', 'estado: publicado');
   const site = build(files);
   checkBlogPages(site);
-  assert.deepEqual(cards(pageOf(site, '/blog/categoria/musical/')), ['/blog/enem-media-mediana-moda/']);
-  assert.deepEqual(cards(pageOf(site, '/blog/categoria/educacao/')), ['/blog/enem-media-mediana-moda/']);
-  assert.match(pageOf(site, '/blog/categoria/puzzle/'), /Ainda não há artigos nesta seção\./);
-  for (const html of Object.keys(files).map(k => pageOf(site, `/blog/${k.slice(3)}/`))) assert.doesNotMatch(html, /um-favo-dois-favos|GUAXINIM/i);
-  // Every picture of a figure in the text appears once on its page (the gallery never repeats it).
-  for (const k of Object.keys(files)) { const html = pageOf(site, `/blog/${k.slice(3)}/`); for (const [, src] of html.matchAll(/<img src="(\/assets\/blog\/(?!hosts\/)[^"]+)"/g)) assert.equal(html.split(`src="${src}"`).length - 1, 1, `${k}: ${src}`); }
+  assert.ok(cards(pageOf(site, '/blog/categoria/musical/')).includes('/blog/enem-media-mediana-moda/'));
+  assert.ok(cards(pageOf(site, '/blog/categoria/educacao/')).includes('/blog/enem-media-mediana-moda/'));
+  for (const slug of ['hug-abelhas-do-chao', 'enem-media-mediana-moda', 'desafie-um-amigo-ao-vivo']) assert.ok(site.exists(`blog/${slug}/index.html`), slug);
+  for (const html of ['pt/hug-abelhas-do-chao', 'pt/enem-media-mediana-moda', 'pt/desafie-um-amigo-ao-vivo'].map(k => pageOf(site, `/blog/${k.slice(3)}/`))) assert.doesNotMatch(html, /um-favo-dois-favos|GUAXINIM/i);
+  // Every picture of a figure in the text appears once on its page (the gallery never repeats it); a "Keep reading" card may show it as another article's thumbnail.
+  for (const k of ['pt/hug-abelhas-do-chao', 'pt/enem-media-mediana-moda', 'pt/desafie-um-amigo-ao-vivo']) { const html = pageOf(site, `/blog/${k.slice(3)}/`).replace(/<aside class="mais"[\s\S]*?<\/aside>/, ''); for (const [, src] of html.matchAll(/<img src="(\/assets\/blog\/(?!hosts\/)[^"]+)"/g)) assert.equal(html.split(`src="${src}"`).length - 1, 1, `${k}: ${src}`); }
 });
 
 test('blog: newest first, ties broken by slug', () => {
@@ -793,7 +800,8 @@ test('blog: sitemap and RSS are well-formed and list exactly the published pages
   assert.ok(sitemap.includes(`<loc>${origin}/blog/post-01/</loc><lastmod>2026-11-15</lastmod>`), 'article lastmod = updated');
   assert.ok(sitemap.includes(`<loc>${origin}/blog/post-02/</loc><lastmod>2026-11-02</lastmod>`), 'updated defaults to published');
   assert.ok(sitemap.includes(`<loc>${origin}/blog/</loc><lastmod>2026-11-15</lastmod>`), 'index lastmod = newest update');
-  assert.doesNotMatch(sitemap.split('\n').filter(l => !/\/blog\//.test(l)).join('\n'), /lastmod/);
+  for (const e of entries) assert.match(e, /<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, 'every entry has a lastmod (Marketing#96)');
+  assert.ok(sitemap.includes(`<loc>${origin}/sobre/</loc><lastmod>${pageUpdated.sobre}</lastmod>`), 'a fixed page carries its pageUpdated date');
 
   const feed = site.read('blog/feed.xml');
   xmlWellFormed(feed);
@@ -978,4 +986,48 @@ test('Discord: one invite per place (footer, blog lists, articles) and placehold
     else assert.equal(refused, '');
   } finally { site.cleanup(); }
   for (const text of languages.flatMap(l => [blogText[l].discordArticle, ...blogText[l].side.discord])) assert.doesNotMatch(text, bannedCopy);
+});
+
+test('blog: an archived article keeps its page, noindex and without ads, and leaves every list, feed, sitemap and hreflang (Marketing#96)', () => {
+  const site = build({
+    'pt/ativo': article({ title: 'Ativo', categories: 'jogos', published: '2026-11-05', translation: 'en/active' }),
+    'pt/velho': article({ title: 'Velho', categories: 'news', published: '2026-11-06', state: 'arquivado', translation: 'en/old' }),
+    'en/active': article({ title: 'Active', categories: 'jogos' }),
+    'en/old': article({ title: 'Old', categories: 'news', state: 'arquivado' }),
+  });
+  for (const urlPath of ['/blog/velho/', '/en/blog/old/']) {
+    const html = pageOf(site, urlPath);
+    assert.match(head(html), /<meta name="robots" content="noindex">/, urlPath);
+    assert.equal(html.split('googlesyndication').length - 1, 0, `${urlPath}: no AdSense`);
+    assert.deepEqual(hreflangs(html), [], `${urlPath}: no hreflang`);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${urlPath}">`), urlPath);
+  }
+  const others = blogFiles(site).filter(f => !['blog/velho/index.html', 'en/blog/old/index.html'].includes(f)).map(f => site.read(f));
+  const everywhere = [...others, site.read('blog/feed.xml'), site.read('en/blog/feed.xml'), site.read('sitemap.xml'), site.read('index.html'), site.read('en/index.html')].join('\n');
+  assert.doesNotMatch(everywhere, /\/blog\/velho\/|\/en\/blog\/old\//);
+  assert.deepEqual(cards(pageOf(site, '/blog/')), ['/blog/ativo/']);
+  assert.match(pageOf(site, '/blog/categoria/news/'), /class="vazio"/);
+  assert.deepEqual(hreflangs(pageOf(site, '/blog/ativo/')).sort(), [`pt-BR ${origin}/blog/ativo/`, `en ${origin}/en/blog/active/`, `x-default ${origin}/blog/ativo/`].sort());
+  checkBlogPages(site);
+});
+
+test('Como jogar is in the menu and the footer of every page; every indexable fixed page has a descriptive title and structured data (Marketing#96)', () => {
+  const titles = new Set();
+  for (const item of generated) {
+    const html = read(item.file);
+    const menu = /<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html)[1];
+    const footer = /<footer>([\s\S]*?)<\/footer>/.exec(html)[1];
+    const link = `href="${byId['como-jogar'].paths[item.lang]}"`;
+    assert.ok(menu.includes(link) && footer.includes(link), `${item.file}: Como jogar`);
+    if (item.redirect || item.page.id === '404') { assert.doesNotMatch(html, /application\/ld\+json/, item.file); continue; }
+    const title = /<title>([^<]*)<\/title>/.exec(html)[1];
+    assert.match(title, /Melbees/, item.file);
+    assert.ok(!titles.has(title), `${item.file}: duplicate title ${title}`); titles.add(title);
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+    assert.equal(ld.length, 1, item.file);
+    const types = ld[0]['@graph'].map(n => n['@type']);
+    assert.ok(types.includes('Organization'), item.file);
+    const expected = { home: 'WebSite', jogo: 'VideoGame', sobre: 'AboutPage', contato: 'ContactPage', 'como-jogar': 'Article', estrategia: 'Article' }[item.page.id];
+    if (expected) assert.ok(types.includes(expected), `${item.file}: ${expected}`);
+  }
 });

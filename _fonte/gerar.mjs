@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites } from './site.mjs';
+import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites, pageUpdated, storeUrls, daily } from './site.mjs';
 
 import { renderBoards } from './tabuleiros.mjs';
-import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, feedPath, homeBlog } from './blog.mjs';
+import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, feedPath, homeBlog, jsonScript } from './blog.mjs';
 
 // No page is rendered with a placeholder Discord invite unless MELBEES_DISCORD_PENDENTE_OK says so.
 checkDiscordInvites();
@@ -19,7 +19,8 @@ const partial = (name, values) => partials[name].replace(/\{\{(\w+)\}\}/g, (_, k
 });
 const metadata = JSON.parse(read('_fonte/metadata.json'));
 const boardData = JSON.parse(read('_fonte/tabuleiros.json'));
-const menuIds = ['jogo', 'professores', 'speedrun', 'imprensa', 'sobre', 'contato', 'privacidade'];
+// Como jogar sits in the menu and the footer of every page (Marketing#96): the rules are what a new visitor looks for first.
+const menuIds = ['jogo', 'como-jogar', 'professores', 'speedrun', 'imprensa', 'sobre', 'contato', 'privacidade'];
 // Drafts never count: a language gets its Blog link only once it has a published article.
 const blog = loadBlog(path.join(root, '_fonte/conteudo'));
 const blogPages = planPages(blog);
@@ -27,7 +28,7 @@ const blogPages = planPages(blog);
 const menuFor = lang => blog.has(lang) ? ['blog', ...menuIds] : menuIds;
 // Top menu (Owner, 22/11/2026): content, the game, the tool and the speedrun hub first; the institutional pages live in the footer.
 // "speedrun-hub" is the blog's Speedrun category once it has a published article; before that it is the Melbees speedrun page.
-const headerFor = lang => blog.has(lang) ? ['blog', 'jogo', 'campo-minado', blog.inCategory(lang, 'speedrun').length ? 'speedrun-hub' : 'speedrun', 'professores'] : menuIds;
+const headerFor = lang => blog.has(lang) ? ['blog', 'jogo', 'como-jogar', 'campo-minado', blog.inCategory(lang, 'speedrun').length ? 'speedrun-hub' : 'speedrun', 'professores'] : menuIds;
 const textOnly = s => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 function links(ids, lang) {
   return ids.map(id => `<a class="keep-src" href="${id === 'blog' ? indexPath(lang) : id === 'speedrun-hub' ? categoryPath(lang, 'speedrun') : byId[id].paths[lang]}">${id === 'speedrun-hub' ? labels[lang].speedrun : labels[lang][id]}</a>`).join('');
@@ -50,12 +51,30 @@ function renderBlogPage(page) {
   return shell({
     lang: page.lang, title: escape(parts.title), description: escape(parts.description), canonical: origin + page.path,
     alternates: hreflangs(page).map(h => `<link rel="alternate" hreflang="${h.hreflang}" href="${h.href}">`).join('\n'),
-    adsense: adsenseTag(Boolean(page.empty)), robots: page.empty ? '<meta name="robots" content="noindex">' : '', image: parts.image || origin + '/assets/og.jpg', extra: parts.extra, ogtype: parts.ogtype,
+    // An empty category and an archived article are noindex and carry no ad (Marketing#96).
+    adsense: adsenseTag(Boolean(page.empty || page.archived)), robots: page.empty || page.archived ? '<meta name="robots" content="noindex">' : '', image: parts.image || origin + '/assets/og.jpg', extra: parts.extra, ogtype: parts.ogtype,
     body: renderBody(blog, page), langHrefs: selector(blog, page),
   });
 }
 function resourceLinks(lang) {
   return `<section class="resources"><div class="wrap"><h2>${labels[lang].jogo}</h2><nav aria-label="${labels[lang].jogo}">${links(['como-jogar', 'estrategia', 'desafios', 'professores'], lang)}</nav></div></section>`;
+}
+// Structured data of the fixed pages (Marketing#96): the studio and the site on the home page, the game on its page, an
+// Article for the guides, AboutPage and ContactPage for the institutional ones.
+const plain = s => s.replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+const organization = { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Melbees', alternateName: 'Melbee Games', url: `${origin}/`, email: 'contact@melbees.games', logo: { '@type': 'ImageObject', url: `${origin}/assets/icon-192.png` } };
+const gameNode = lang => ({ '@type': 'VideoGame', '@id': `${origin}${byId.jogo.paths[lang]}#game`, name: 'Melbees: The Secret of Bees', url: origin + byId.jogo.paths[lang] });
+const guides = new Set(['como-jogar', 'estrategia', 'desafios', 'professores', 'speedrun', 'imprensa']);
+function structuredData(page, lang, { title, description }) {
+  const url = origin + page.paths[lang];
+  const base = { url, name: title, description, inLanguage: htmlLang[lang], dateModified: pageUpdated[page.id] };
+  const org = { '@id': organization['@id'] };
+  const graph = [organization];
+  if (page.id === 'home') graph.push({ '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: 'Melbees', inLanguage: languages.map(l => htmlLang[l]), publisher: org }, { '@type': 'WebPage', ...base, isPartOf: { '@id': `${origin}/#website` }, about: org });
+  else if (page.id === 'jogo') graph.push({ ...gameNode(lang), description, image: `${origin}/assets/og.jpg`, inLanguage: languages.map(l => htmlLang[l]), genre: ['Puzzle', 'Word game'], gamePlatform: ['Android', 'iOS', 'Windows', 'Web browser'], applicationCategory: 'GameApplication', operatingSystem: 'Android, iOS, Windows, Web', datePublished: '2026-10-13', author: org, publisher: org, sameAs: [...storeUrls, daily[lang]] }, { '@type': 'WebPage', ...base, mainEntity: { '@id': gameNode(lang)['@id'] } });
+  else if (guides.has(page.id)) graph.push({ '@type': 'Article', headline: title, ...base, mainEntityOfPage: url, image: [origin + (page.id === 'professores' ? '/secret-of-bees/professores/og.jpg' : '/assets/og.jpg')], author: org, publisher: org, about: gameNode(lang) });
+  else graph.push({ '@type': page.id === 'sobre' ? 'AboutPage' : page.id === 'contato' ? 'ContactPage' : 'WebPage', ...base, publisher: org });
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 function render(page, lang, redirect) {
   const t = labels[lang];
@@ -63,7 +82,10 @@ function render(page, lang, redirect) {
   const noindex = Boolean(redirect) || page.id === '404';
   let body = read(`_fonte/conteudo/${lang}/${page.id}.html`).trim();
   const draft = body === 'RASCUNHO: texto a caminho';
-  const title = page.id === '404' ? 'Melbees · 404' : page.id === 'home' ? 'Melbees' : page.id === 'jogo' ? 'Melbees: The Secret of Bees' : `${t[page.id]} · Melbees`;
+  const meta = metadata[`${page.id}/${lang}`] || {};
+  // The <title> says what the page is about (Marketing#96): seoTitle, else the editorial title of the page, else the label.
+  const baseTitle = page.id === '404' ? 'Melbees · 404' : meta.seoTitle || (!page.existing && meta.title) || (page.id === 'home' ? 'Melbees' : page.id === 'jogo' ? 'Melbees: The Secret of Bees' : t[page.id]);
+  const title = /Melbees/.test(baseTitle) ? baseTitle : `${baseTitle} · Melbees`;
   // The body files are trusted, reviewed HTML fragments. Draft markers stay literal.
   if (draft) body = `<div class="wrap editorial"><h1>${t[page.id]}</h1><p class="draft">${escape(body)}</p></div>`;
   else if (!page.existing) body = `<article class="wrap editorial${page.tool ? ' editorial-wide' : ''}"><h1>${escape(metadata[`${page.id}/${lang}`]?.title || t[page.id])}</h1>${body}</article>`;
@@ -83,13 +105,14 @@ function render(page, lang, redirect) {
   if (redirect) body = `<div class="wrap editorial"><h1>${t[page.id]}</h1><p><a id="redirect-target" href="${page.paths[lang]}${escape(redirect.fallback)}">${t[page.id]}</a></p></div>`;
   const alternates = [...languages.map(l => `<link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}">`), `<link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}">`].join('\n');
   const lede = /<p class="lede">([\s\S]*?)<\/p>/.exec(body)?.[1];
+  const description = meta.description ? escape(meta.description) : lede ? textOnly(lede).replaceAll('"', '&quot;') : escape(title);
   const head = {
-    title: escape(title), description: metadata[`${page.id}/${lang}`]?.description ? escape(metadata[`${page.id}/${lang}`].description) : lede ? textOnly(lede).replaceAll('"', '&quot;') : escape(title), canonical: origin + urlPath, alternates,
+    title: escape(title), description, canonical: origin + urlPath, alternates,
     robots: noindex ? '<meta name="robots" content="noindex">' : '',
     adsense: adsenseTag(noindex),
     image: origin + (page.id === 'professores' ? '/secret-of-bees/professores/og.jpg' : '/assets/og.jpg'),
     styles: metadata[`${page.id}/${lang}`]?.styles ? `<style>${metadata[`${page.id}/${lang}`].styles}</style>` : '',
-    extra: (homeStrip ? '\n<link rel="stylesheet" href="/assets/blog.css">\n<script src="/assets/blog.js" defer></script>' : '') + (page.assets ? `\n<link rel="stylesheet" href="${page.assets.css}">\n<script src="${page.assets.js}" defer></script>` : ''),
+    extra: (homeStrip ? '\n<link rel="stylesheet" href="/assets/blog.css">\n<script src="/assets/blog.js" defer></script>' : '') + (page.assets ? `\n<link rel="stylesheet" href="${page.assets.css}">\n<script src="${page.assets.js}" defer></script>` : '') + (noindex ? '' : '\n' + jsonScript(structuredData(page, lang, { title, description: plain(description) }))),
   };
   // These redirects are aliases only. Language preferences never trigger navigation.
   const redirectScript = redirect ? `<script>(function(){var a=document.getElementById("redirect-target");a.href=${JSON.stringify(page.paths[lang])}+(location.search||${JSON.stringify(redirect.fallback)})+location.hash;location.replace(a.href)})();</script>` : '';
@@ -103,7 +126,7 @@ for (const page of blogPages) outputs.set(page.file, renderBlogPage(page));
 for (const lang of blog.langs) outputs.set(filename(feedPath(lang)), renderFeed(blog, lang));
 const sitemap = pages.filter(p => p.id !== '404').flatMap(page => languages.map(lang => {
   const alts = [...languages.map(l => `<xhtml:link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}"/>`].join('');
-  return `  <url><loc>${origin}${page.paths[lang]}</loc>${alts}</url>`;
+  return `  <url><loc>${origin}${page.paths[lang]}</loc><lastmod>${pageUpdated[page.id]}</lastmod>${alts}</url>`;
 }));
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...sitemap, ...sitemapEntries(blogPages)].join('\n')}\n</urlset>\n`);
 // Search crawlers (classic and AI search) are named and welcome; training crawlers follow the generic rule (allowed; the Owner may change it).

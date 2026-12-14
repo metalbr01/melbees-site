@@ -2,8 +2,11 @@
 titulo: Duelo no Melbees: como desafiar um amigo ao vivo no navegador
 descricao: O Duelo coloca você e um amigo no mesmo desafio, ao vivo. Veja como criar a sala, a diferença entre Disputa no Favo e Corrida de Favos, dicas e um desafio de lógica.
 publicado: 2026-11-20
+atualizado: 2026-12-14
 categorias: jogos
 balao: Desafie um amigo, ao vivo.
+destaque: 3
+autor: Melbees Dev
 estado: publicado
 ---
 <p>Jogar o Desafio diário sozinho já é um bom exercício de lógica. Mas tem gente que só se anima de verdade quando há alguém do outro lado. Foi para isso que nasceu o Duelo: um modo em que você chama um amigo e os dois jogam ao mesmo tempo, ao vivo, direto no navegador, sem instalar nada.</p>
@@ -42,6 +45,19 @@ estado: publicado
 <details><summary>1. Você abriu um hexágono e apareceu um 0. O que isso diz sobre os vizinhos dele?</summary><p>Nenhum vizinho tem letra certa. Por isso o jogo abre esses vizinhos sozinho, sem custo.</p></details>
 <details><summary>2. Um hexágono mostra 2. Em volta dele, só dois vizinhos ainda estão fechados, e nenhum vizinho aberto tem flor. O que fazer com os dois fechados?</summary><p>Combinar os dois. O 2 diz que há duas letras certas na vizinhança. Como nenhuma das abertas é certa, as duas só podem estar nos hexágonos fechados.</p></details>
 <details><summary>3. Você descartou uma letra que era certa. Ela se perde?</summary><p>Não. A letra entra no Segredo do mesmo jeito, mas o erro custa uma pétala.</p></details>
+
+<h2>Um roteiro para a primeira partida</h2>
+<p>Do código da sala ao último Segredo, cada passo deste roteiro sai das regras do favo.</p>
+<ol>
+<li><strong>Antes de criar a sala, confira os controles.</strong> No celular, você escolhe Combinar ou Descartar no botão de ação e toca no hexágono, e no modo padrão o primeiro toque marca e o segundo confirma. O erro mais bobo de um Duelo é tocar a casa certa com a ação errada, e ele custa uma pétala igual.</li>
+<li><strong>Abra pela borda da clareira.</strong> A fase em geral começa com um pedaço do favo aberto, com zeros, e os primeiros números úteis ficam na borda dele. Prefira os de canto, com 3 vizinhos, e os de borda, com 4: a conta fecha mais rápido.</li>
+<li><strong>Abra vários de uma vez.</strong> Com dois toques num número aberto, Revelar vizinhos abre todos os vizinhos fechados dele com a mesma ação. Custa o mesmo que abrir um por um e poupa segundos, desde que todos peçam a mesma resposta.</li>
+<li><strong>Marque e siga em frente.</strong> As marcas ✓ e ✕ são de graça e não abrem nada. Hipótese que não fecha? Marque e vá para outro canto do favo.</li>
+<li><strong>Deixe a Forca desempatar.</strong> A categoria é a do Diário de hoje, e a palavra com lacunas costuma pesar para um lado quando o Pólen deixa duas saídas. As <a href="/blog/letras-mais-comuns-na-forca/">letras mais comuns na Forca</a> dizem qual casa tem mais cara de flor.</li>
+<li><strong>Faltou uma letra? Feche o Segredo.</strong> Quando a última letra de um Segredo aparece, ele se completa sozinho e as casas fechadas da cor dele se abrem. São casas que você não precisa mais decidir.</li>
+<li><strong>Respeite o meio.</strong> A casa rara do meio vale para todos os Segredos. Um acerto ali avança vários de uma vez, mas a letra rara muitas vezes não está em nenhum. Entre quando os números em volta apontarem para ela.</li>
+</ol>
+<p>As regras por trás de cada passo estão na <a href="/secret-of-bees/estrategia/">estratégia do Melbees</a>. Professor? As atividades de <a href="/blog/jogos-de-palavras-na-sala-de-aula/">jogos de palavras na sala de aula</a> levam a mesma lógica para a turma: nenhuma letra entra sem porquê.</p>
 
 <h2>Por que jogar em dupla ajuda a jogar melhor</h2>
 <p>Quem joga contra alguém costuma prestar mais atenção nos próprios passos. Depois da partida, vale conversar: por que você abriu aquela casa? Como percebeu aquela letra? Essa troca ensina novos jeitos de ler o favo, e esses jeitos servem também no Desafio diário que você joga sozinho.</p>
