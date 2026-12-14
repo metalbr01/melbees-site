@@ -1,0 +1,81 @@
+---
+titulo: Como jogar Campo Minado: regras, padrões e as dicas do Hug
+descricao: Aprenda a jogar Campo Minado grátis no navegador: regras, controles, os padrões 1-1 e 1-2-1, a seed para desafiar amigos e as dicas do Hug quando travar.
+publicado: 2026-12-14
+atualizado: 2026-12-14
+categorias: puzzle, jogos
+balao: Travou? O Hug mostra a jogada que a lógica prova.
+autor: Melbees Dev
+traducao: en/how-to-play-minesweeper
+estado: publicado
+---
+<p><strong>Dá para jogar Campo Minado de graça, direto no navegador, aqui no site: <a href="/ferramentas/campo-minado/">abra o Campo Minado do melbees.games</a>.</strong> É o clássico de sempre, em três níveis, com um extra que muda tudo: quando você trava, o Hug, o beija-flor professor, mostra uma jogada que a lógica prova e explica o porquê.</p>
+<p>A gente acha que esse Campo Minado ficou bem legal, tanto que o Desafio diário do Melbees ganhou um atalho para ele. Aqui vai o guia completo: regras, controles, os padrões que resolvem o tabuleiro e o que ele tem de diferente.</p>
+
+<h2>Como jogar</h2>
+<p>O tabuleiro é uma grade de casas fechadas, e algumas escondem minas. Seu trabalho é abrir todas as casas que não têm mina. Cada casa aberta mostra um número: quantas minas existem nas oito casas em volta dela. Uma casa sem número não tem mina por perto, e o jogo abre as vizinhas dela sozinho, em cascata. Abriu uma mina? Fim de jogo, e o tabuleiro inteiro aparece para você ver onde errou.</p>
+<ul>
+<li><strong>No computador:</strong> clique esquerdo abre a casa, clique direito põe a bandeira.</li>
+<li><strong>No celular:</strong> um toque abre, segurar o dedo põe a bandeira. Se preferir, ligue o <strong>Modo bandeira</strong>, e o toque simples passa a marcar.</li>
+<li><strong>No teclado:</strong> as setas movem, Espaço ou Enter abre, F marca.</li>
+</ul>
+<p>Num número que já tem todas as bandeiras em volta, um clique abre de uma vez as outras vizinhas, como no clássico. No teclado, é o Espaço. O contador mostra as minas do tabuleiro menos as bandeiras que você pôs, e o cronômetro começa na primeira casa aberta.</p>
+
+<h2>Os três níveis</h2>
+<ul>
+<li><strong>Iniciante:</strong> 9 por 9, com 10 minas. Bom para pegar o jeito.</li>
+<li><strong>Intermediário:</strong> 16 por 16, com 40 minas. Aqui os padrões começam a importar.</li>
+<li><strong>Avançado:</strong> 30 por 16, com 99 minas. Uma em cada cinco casas tem mina, e cada número conta.</li>
+</ul>
+<p>O tabuleiro se ajusta ao tamanho da tela. E dá para abrir direto num nível pelo endereço, como em <a href="/ferramentas/campo-minado/?level=advanced">/ferramentas/campo-minado/?level=advanced</a>.</p>
+
+<h2>O primeiro clique é sempre seguro</h2>
+<p>As minas só são espalhadas depois do seu primeiro clique, e ficam longe da casa que você abriu e das oito em volta dela. Esse bloco nasce limpo, a casa vira um zero e a vizinhança abre em cascata. Resultado: toda partida começa com uma clareira de números para ler, nunca com uma derrota no primeiro toque. Pode abrir qualquer casa.</p>
+
+<h2>Dicas que resolvem o tabuleiro</h2>
+<p>Campo Minado é contagem. Quase toda jogada sai de olhar para um número e perguntar: quantas minas ele já tem à vista, e quantas casas fechadas ainda sobram em volta?</p>
+<ol>
+<li><strong>Número cheio, o resto é seguro.</strong> Se um 2 já tem duas minas certas em volta, as outras casas fechadas dele estão livres.</li>
+<li><strong>Número que pede tudo, tudo é mina.</strong> Se um 3 tem exatamente três casas fechadas em volta, as três são minas.</li>
+<li><strong>Padrão 1-1.</strong> Dois 1 lado a lado na borda da área aberta, e o segundo enxerga as mesmas casas do primeiro e mais uma. A mina do primeiro já está nas casas em comum, então a casa extra do segundo é segura.</li>
+<li><strong>Padrão 1-2.</strong> Mesma situação, mas o segundo número é um 2. Ele precisa de uma mina a mais que o primeiro, e só a casa extra pode ter. Ela é mina.</li>
+<li><strong>Padrão 1-2-1.</strong> Numa parede reta de números, um 1-2-1 tem as minas embaixo dos dois 1, e a casa embaixo do 2 é segura.</li>
+<li><strong>Padrão 1-2-2-1.</strong> Na mesma parede reta, as minas ficam embaixo dos dois 2, e as casas embaixo dos 1 são seguras.</li>
+<li><strong>No fim, conte as minas que faltam.</strong> Quando sobram poucas casas, o contador decide: se faltam 2 minas e só um jeito de pôr duas minas fecha com os números, a resposta está ali.</li>
+</ol>
+<p>E a regra que mais derruba gente boa: <strong>bandeira errada, conta errada.</strong> O contador só desconta as bandeiras que você pôs, ele não sabe se estão no lugar certo. Na dúvida, marque menos. Tem jogador rápido que nem usa bandeira: para vencer, basta abrir todas as casas seguras.</p>
+<p>Às vezes nenhuma regra resolve, e o tabuleiro pede um palpite. Faz parte do Campo Minado. Aí vale abrir a casa com menos chance de mina e seguir em frente.</p>
+
+<h2>As dicas do Hug</h2>
+<figure><img src="/assets/blog/hosts/hug.webp" alt="Hug, o beija-flor professor do Melbees" width="332" height="360" loading="lazy"><figcaption>O Hug, que dá as dicas do Campo Minado.</figcaption></figure>
+<p>Travou? Aperte <strong>Dica do Hug</strong> (ou toque no rosto dele). O Hug olha só o que você vê, os números e as casas fechadas, e procura uma prova, nesta ordem:</p>
+<ul>
+<li>uma contagem simples de um número;</li>
+<li>dois números comparados, um com as casas dentro do outro, que é de onde saem o 1-1 e o 1-2;</li>
+<li>todas as formas de pôr as minas na borda que combinam com os números e, se precisar, com o total de minas que ainda faltam.</li>
+</ul>
+<p>Ele só destaca uma casa quando ela é segura, ou é mina, em todas as possibilidades. E explica com palavras simples, citando as casas por linha e coluna: "L3C4" é a linha 3, coluna 4. O Hug não confia nas suas bandeiras, porque elas podem estar erradas, e avisa quando prova que uma delas está no lugar errado.</p>
+<p>Quando nada é certo, ele diz isso com todas as letras: mostra a casa de menor risco, com a chance de mina em porcentagem, e deixa claro que é palpite. Se a borda for grande demais para contar todas as formas, ele também avisa. A ideia é aprender o raciocínio, não só avançar.</p>
+
+<h2>Desafie um amigo com a seed</h2>
+<p>Todo tabuleiro nasce de uma seed (semente). Ela fica num campo embaixo do jogo, e pode ser um número ou um texto de até 64 caracteres, como o nome da sua turma. Com a mesma seed, o mesmo nível e o mesmo primeiro clique, o tabuleiro é o mesmo.</p>
+<ul>
+<li><strong>Copiar link</strong> gera um endereço com a seed e o nível. Mande para um amigo, combinem a primeira casa e comparem o tempo.</li>
+<li><strong>Repetir este tabuleiro</strong> recomeça a mesma partida, para tentar outro caminho depois de uma derrota.</li>
+<li><strong>Novo jogo</strong> sorteia uma seed nova.</li>
+</ul>
+
+<h2>O que este Campo Minado tem de diferente</h2>
+<ul>
+<li>Roda inteiro no navegador, no computador ou no celular, sem instalar nada e sem cadastro.</li>
+<li>O Hug ensina a jogada que a lógica prova, com o porquê, e diz quando é palpite.</li>
+<li>A seed deixa repetir e compartilhar o mesmo tabuleiro.</li>
+<li>Modo bandeira e toque longo para o celular, e teclado completo no computador.</li>
+<li>Funciona com leitor de tela: cada casa diz a linha, a coluna e o que tem.</li>
+<li>Está em português, inglês, espanhol e francês.</li>
+</ul>
+<p><a href="/ferramentas/campo-minado/">Jogue o Campo Minado agora</a>, no nível que quiser.</p>
+
+<h2>Gostou? Tem um Campo Minado com palavras</h2>
+<p>Se você curte essa lógica, experimente o Melbees: The Secret of Bees, o nosso jogo. Ele é uma Forca com Campo Minado num favo de mel: cada hexágono guarda uma letra, e o número conta as letras certas em volta, não minas. A conta diz onde as letras estão, e o vocabulário diz quais são. A lógica que você treina aqui serve lá.</p>
+<p>O <a href="https://diario.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog-campo-minado" rel="noopener">Desafio diário</a> é grátis no navegador, com um favo novo todo dia. Também tem o app na <a href="https://apps.apple.com/app/id6824653080" rel="noopener">App Store</a>, para iPhone, no <a href="https://play.google.com/store/apps/details?id=com.melbees.secretofbees&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dblog-campo-minado" rel="noopener">Google Play</a> e na <a href="https://apps.microsoft.com/detail/9N72MD72DQBP?cid=site" rel="noopener">Microsoft Store</a>, para Windows. Para começar, leia <a href="/blog/como-ler-os-numeros-do-polen/">Como ler os números do Pólen</a> e a <a href="/secret-of-bees/estrategia/">estratégia do Melbees</a>, que usa as mesmas ideias de contagem.</p>

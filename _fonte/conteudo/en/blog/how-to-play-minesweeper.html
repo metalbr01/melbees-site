@@ -1,0 +1,81 @@
+---
+titulo: How to play Minesweeper: rules, patterns and Hug's hints
+descricao: Learn to play Minesweeper free in your browser: rules, controls, the 1-1 and 1-2-1 patterns, seeds to challenge friends and Hug's hints when you get stuck.
+publicado: 2026-12-14
+atualizado: 2026-12-14
+categorias: puzzle, jogos
+balao: Stuck? Hug shows you the move that logic proves.
+autor: Melbees Dev
+traducao: pt/como-jogar-campo-minado
+estado: publicado
+---
+<p><strong>You can play Minesweeper for free, right in your browser, here on the site: <a href="/en/tools/minesweeper/">open the melbees.games Minesweeper</a>.</strong> It's the classic you know, in three levels, with one extra that changes everything: when you get stuck, Hug, the hummingbird teacher, shows you a move that logic proves and explains why.</p>
+<p>We think this Minesweeper turned out really cool, so much that the Melbees Daily Challenge now links straight to it. Here's the full guide: rules, controls, the patterns that solve the board and what makes it different.</p>
+
+<h2>How to play</h2>
+<p>The board is a grid of closed cells, and some of them hide mines. Your job is to open every cell that has no mine. Each open cell shows a number: how many mines sit in the eight cells around it. A cell with no number has no mine nearby, so the game opens its neighbors for you, in a cascade. Opened a mine? Game over, and the whole board is revealed so you can see where it went wrong.</p>
+<ul>
+<li><strong>On a computer:</strong> left click opens a cell, right click places a flag.</li>
+<li><strong>On a phone:</strong> a tap opens, pressing and holding places a flag. If you prefer, turn on <strong>Flag mode</strong> and a plain tap marks instead.</li>
+<li><strong>On a keyboard:</strong> the arrow keys move, Space or Enter opens, F flags.</li>
+</ul>
+<p>On a number that already has all its flags around it, one click opens the rest of its neighbors at once, just like the classic. On the keyboard, that's Space. The counter shows the board's mines minus the flags you placed, and the timer starts with the first cell you open.</p>
+
+<h2>The three levels</h2>
+<ul>
+<li><strong>Beginner:</strong> 9 by 9, with 10 mines. Good for getting the hang of it.</li>
+<li><strong>Intermediate:</strong> 16 by 16, with 40 mines. This is where the patterns start to matter.</li>
+<li><strong>Advanced:</strong> 30 by 16, with 99 mines. One cell in five holds a mine, and every number counts.</li>
+</ul>
+<p>The board adjusts to the size of your screen. You can also jump straight to a level from the address, as in <a href="/en/tools/minesweeper/?level=advanced">/en/tools/minesweeper/?level=advanced</a>.</p>
+
+<h2>The first click is always safe</h2>
+<p>The mines are only placed after your first click, and they stay away from the cell you opened and the eight around it. That block starts clean, the cell becomes a zero and the neighborhood opens in a cascade. The result: every game starts with a clearing full of numbers to read, never with a loss on the first tap. Open any cell you like.</p>
+
+<h2>Tips that solve the board</h2>
+<p>Minesweeper is counting. Almost every move comes from looking at a number and asking: how many mines does it already show, and how many closed cells are still left around it?</p>
+<ol>
+<li><strong>Full number, the rest is safe.</strong> If a 2 already has two sure mines around it, its other closed cells are clear.</li>
+<li><strong>Number that needs everything, everything is a mine.</strong> If a 3 has exactly three closed cells around it, all three are mines.</li>
+<li><strong>The 1-1 pattern.</strong> Two 1s side by side on the edge of the open area, and the second one sees the same cells as the first plus one more. The first one's mine is already in the shared cells, so the second one's extra cell is safe.</li>
+<li><strong>The 1-2 pattern.</strong> Same setup, but the second number is a 2. It needs one more mine than the first, and only the extra cell can hold it. That cell is a mine.</li>
+<li><strong>The 1-2-1 pattern.</strong> On a straight wall of numbers, a 1-2-1 has its mines under the two 1s, and the cell under the 2 is safe.</li>
+<li><strong>The 1-2-2-1 pattern.</strong> On the same straight wall, the mines sit under the two 2s, and the cells under the 1s are safe.</li>
+<li><strong>At the end, count the mines left.</strong> When only a few cells remain, the counter decides: if 2 mines are left and only one way of placing two mines fits the numbers, that's your answer.</li>
+</ol>
+<p>And the rule that trips up even good players: <strong>wrong flag, wrong math.</strong> The counter just subtracts the flags you placed, it doesn't know whether they're in the right spot. When in doubt, flag less. Some fast players don't flag at all: to win, you only need to open every safe cell.</p>
+<p>Sometimes no rule settles it, and the board asks for a guess. That's part of Minesweeper. Open the cell with the lowest chance of a mine and keep going.</p>
+
+<h2>Hug's hints</h2>
+<figure><img src="/assets/blog/hosts/hug.webp" alt="Hug, the Melbees hummingbird teacher" width="332" height="360" loading="lazy"><figcaption>Hug, who gives the Minesweeper hints.</figcaption></figure>
+<p>Stuck? Press <strong>Hug's hint</strong> (or tap his face). Hug looks only at what you see, the numbers and the closed cells, and searches for a proof, in this order:</p>
+<ul>
+<li>a simple count on one number;</li>
+<li>two numbers compared, one with its cells inside the other's, which is where 1-1 and 1-2 come from;</li>
+<li>every way of placing the mines on the border that fits the numbers and, if needed, the total number of mines still hidden.</li>
+</ul>
+<p>He only highlights a cell when it's safe, or a mine, in every possibility. And he explains it in plain words, naming cells by row and column: "R3C4" is row 3, column 4. Hug doesn't trust your flags, because they might be wrong, and he tells you when he proves one of them is in the wrong place.</p>
+<p>When nothing is certain, he says so plainly: he shows the lowest-risk cell, with its chance of a mine as a percentage, and makes it clear it's a guess. If the border is too big to count every way, he tells you that too. The point is to learn the reasoning, not just to move on.</p>
+
+<h2>Challenge a friend with a seed</h2>
+<p>Every board grows from a seed. It sits in a field under the game, and it can be a number or any text up to 64 characters, like your group's name. Same seed, same level and same first click means the same board.</p>
+<ul>
+<li><strong>Copy link</strong> gives you an address with the seed and the level. Send it to a friend, agree on the first cell and compare times.</li>
+<li><strong>Replay this board</strong> restarts the same game, so you can try a different path after a loss.</li>
+<li><strong>New game</strong> draws a fresh seed.</li>
+</ul>
+
+<h2>What makes this Minesweeper different</h2>
+<ul>
+<li>It runs entirely in your browser, on a computer or a phone, with nothing to install and no sign-up.</li>
+<li>Hug teaches the move that logic proves, with the why, and tells you when it's a guess.</li>
+<li>Seeds let you replay and share the same board.</li>
+<li>Flag mode and long press for phones, and full keyboard control on a computer.</li>
+<li>It works with screen readers: each cell announces its row, its column and what it holds.</li>
+<li>It's available in English, Portuguese, Spanish and French.</li>
+</ul>
+<p><a href="/en/tools/minesweeper/">Play Minesweeper now</a>, at whatever level you like.</p>
+
+<h2>Like it? There's a Minesweeper with words</h2>
+<p>If you enjoy this kind of logic, try Melbees: The Secret of Bees, our game. It's Hangman meets Minesweeper on a honeycomb: every hex holds a letter, and the number counts the right letters around it, not mines. The math tells you where the letters are, and your vocabulary tells you which ones. The logic you train here works there too.</p>
+<p>The <a href="https://daily.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog-minesweeper" rel="noopener">Daily Challenge</a> is free in your browser, with a new honeycomb every day. There's also the app on the <a href="https://apps.apple.com/app/id6824653080" rel="noopener">App Store</a> for iPhone, on <a href="https://play.google.com/store/apps/details?id=com.melbees.secretofbees&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dblog-minesweeper" rel="noopener">Google Play</a> and on the <a href="https://apps.microsoft.com/detail/9N72MD72DQBP?cid=site" rel="noopener">Microsoft Store</a> for Windows. To get started, read <a href="/en/blog/how-to-read-the-pollen-numbers/">How to read the Pollen numbers</a> and the <a href="/en/secret-of-bees/strategy/">Melbees strategy page</a>, which uses the same counting ideas.</p>
