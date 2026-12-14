@@ -1,0 +1,78 @@
+---
+titulo: Campo Minado de palavras: como o Melbees junta o clássico e a Forca
+descricao: No Melbees, o número do Campo Minado conta letras certas, não minas. Veja as regras, a diferença para o clássico e para a Forca, um exemplo real e dicas.
+publicado: 2026-12-14
+atualizado: 2026-12-14
+categorias: puzzle, jogos
+balao: Aqui a mina é a letra que você quer achar.
+autor: Melbees Dev
+traducao: en/minesweeper-with-words
+estado: publicado
+---
+<p><strong>O Campo Minado do Melbees é o clássico com uma virada: o número não conta minas, conta letras certas.</strong> E essas letras formam palavras secretas, como na Forca. A conta diz onde as letras estão, e o seu vocabulário diz quais são. Dá para jogar agora, de graça, no <a href="https://diario.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog-campo-minado" rel="noopener">Desafio diário</a>, direto no navegador.</p>
+<p>A gente acha que esse campo minado ficou bem legal, e por isso ele ganhou um texto só dele: o que muda em relação ao clássico, onde a Forca entra, um exemplo de verdade e as dicas que mais fazem diferença.</p>
+
+<h2>O clássico em 30 segundos</h2>
+<p>No Campo Minado de sempre, você abre casas numa grade quadrada. Cada casa aberta mostra quantas minas existem nas oito casas em volta. Um zero abre a vizinhança sozinho, em cascata. Achou uma mina? Põe uma bandeira. Abriu uma mina? Fim de jogo.</p>
+<p>Se faz tempo que você não joga, o <a href="/ferramentas/campo-minado/">Campo Minado clássico</a> está aqui no site, grátis, em três níveis, do Iniciante (9 por 9, 10 minas) ao Avançado (30 por 16, 99 minas). O primeiro clique é sempre seguro, e quando você trava, o Hug mostra o raciocínio da próxima jogada.</p>
+
+<h2>O que muda no Melbees</h2>
+<p>O Melbees: The Secret of Bees leva essa lógica para um favo de mel. Seis mudanças fazem toda a diferença:</p>
+<ul>
+<li><strong>Hexágonos no lugar de quadrados.</strong> Cada casa tem no máximo seis vizinhas, não oito. Um hexágono de canto tem 3 vizinhos, e um de borda tem 4.</li>
+<li><strong>Toda casa guarda uma letra.</strong> Em vez de minas, o favo esconde as letras certas, as que estão nos Segredos da fase.</li>
+<li><strong>O número se chama Pólen, e número alto é boa notícia.</strong> Uma letra errada vira um hexágono cinza com a quantidade de letras certas em volta. No clássico, um 4 assusta. Aqui, um 4 avisa que tem muita coisa boa por perto.</li>
+<li><strong>Você não clica no escuro: você afirma.</strong> Para abrir um hexágono, você escolhe Combinar (a letra é certa) ou Descartar (a letra não está no Segredo). As duas abrem a casa e mostram a verdade; a ação só decide se você acertou.</li>
+<li><strong>Errar não acaba o jogo.</strong> Uma ação errada custa uma pétala, e no Desafio diário você começa com 5.</li>
+<li><strong>Tem relógio.</strong> Cada fase tem de 2 minutos a 3min30, conforme o nível. Se o tempo acaba, você perde uma pétala e ganha 30 segundos.</li>
+</ul>
+<p>Algumas coisas ficaram iguais, de propósito. O zero ainda abre a vizinhança em cascata, sem custo. As marcas ✓ e ✕ fazem o papel das bandeiras: são de graça e não abrem nada. E toda fase já começa com um zero aberto e a clareira em volta, a versão do Melbees para o primeiro clique seguro.</p>
+<p>E tem um atalho: com dois toques num número aberto, <strong>Revelar vizinhos</strong> abre os vizinhos fechados dele, um por um, com a mesma ação. Diferente do clássico, ninguém confere a conta por você: use quando ela já estiver fechada.</p>
+
+<h2>E onde entra a Forca?</h2>
+<p>Em cima do favo ficam os Segredos, as palavras da fase, com lacunas, como na Forca. Cada letra certa que você abre entra no Segredo em todas as posições onde aparece. Não existe botão de enviar: o Segredo se completa sozinho quando a última letra aparece.</p>
+<p>As letras mais usadas da língua aparecem uma vez para cada Segredo, na cor dele, na parte de fora do favo. As raras ficam no meio, numa casa só, que vale para todos os Segredos ao mesmo tempo. Por isso a mesma letra pode ser certa no Segredo verde e errada no azul.</p>
+<p>É aqui que o jogo vira outra coisa. No Campo Minado puro, quando os números não decidem, sobra a sorte. No Melbees, sobra a palavra. A categoria do dia, o tamanho do Segredo e as letras que já apareceram costumam empurrar a decisão para um lado.</p>
+
+<h2>Um exemplo real, sem spoiler</h2>
+<figure><img src="/assets/blog/como-ler-os-numeros-do-polen/passo-2.webp" alt="Parte do favo do Iniciante com um zero, três números 1 e as casas fechadas Q/Z, G/Y, V/K, A e I" width="1000" height="1250"><figcaption>A parte de baixo, à direita, de um favo do Iniciante, num Desafio que já acabou.</figcaption></figure>
+<p>No Iniciante o favo tem 19 casas, e as letras raras dividem casa de duas em duas, como Q/Z. Uma casa dupla é certa se pelo menos uma das duas letras está no Segredo, e conta como uma casa só no número.</p>
+<p>Comece pelo zero. Nenhum vizinho dele é letra certa, então o jogo abriu os três vizinhos sozinho, e cada um mostrou um 1. Agora leia os três números juntos:</p>
+<ul>
+<li>O 1 do meio, marcado em vermelho, tem três vizinhos fechados: Q/Z, G/Y e V/K. Um deles é certo.</li>
+<li>O 1 da direita tem dois vizinhos fechados: G/Y e A. Um deles é certo.</li>
+<li>O 1 de baixo, à esquerda, tem dois vizinhos fechados: V/K e I. Um deles é certo.</li>
+</ul>
+<p>Pergunta: dá para abrir alguma dessas casas com certeza, só com esses três números?</p>
+<details>
+<summary>Ver a resposta</summary>
+<p>Ainda não. Os três números aceitam três combinações: G/Y e I certas; A e V/K certas; ou A, Q/Z e I certas. Nenhuma casa é certa, nem errada, nas três. Mas tudo gira em torno do G/Y: se ele for certo, Q/Z, V/K e A são erradas, e o I é certo. Uma casa decide cinco.</p>
+</details>
+<p>É nessa hora que a Forca entra. Olhe o Segredo com lacunas e a categoria. Se a palavra que você tem em mente leva G ou Y, o G/Y é a casa para combinar. Se ela pede A, o G/Y cai junto, porque o 1 da direita só aceita uma das duas. Um palpite com a palavra ajudando vale muito mais que um clique no escuro.</p>
+
+<h2>Dicas que mais ajudam</h2>
+<ol>
+<li><strong>Comece pela borda da clareira.</strong> Os primeiros números úteis estão ali. Prefira os que têm poucos vizinhos fechados.</li>
+<li><strong>Número cheio, descarte o resto.</strong> Se um número já tem à vista tantas letras certas quanto ele diz, os outros vizinhos fechados são errados. Revelar vizinhos com Descartar resolve todos de uma vez.</li>
+<li><strong>Número que pede tudo, combine.</strong> Se faltam tantas letras certas quanto há vizinhos fechados, todos eles são certos.</li>
+<li><strong>Compare dois números vizinhos.</strong> Quando os vizinhos fechados de um cabem dentro dos do outro, a diferença entre os dois números diz o que sobra. É o velho padrão 1-1 e 1-2 do Campo Minado, agora em hexágono.</li>
+<li><strong>Cuidado com o meio do favo.</strong> As letras raras muitas vezes não estão em Segredo nenhum. Mas um acerto ali avança vários Segredos de uma vez.</li>
+<li><strong>Desconfie da conta que não fecha.</strong> Os inimigos mexem nos números. O Stu esconde o número de duas casas, e do Intermediário em diante o Mic se esconde numa casa errada e soma 1 no número de cada vizinho.</li>
+</ol>
+<p>Quer ver essas regras resolvendo favos inteiros? A página de <a href="/secret-of-bees/estrategia/">estratégia do Melbees</a> tem três exemplos completos, e o guia <a href="/blog/como-ler-os-numeros-do-polen/">Como ler os números do Pólen</a> explica o básico com exercícios.</p>
+
+<h2>Por que é bom para o vocabulário</h2>
+<p>O Campo Minado treina lógica. A Forca treina palavra. O Melbees obriga as duas a trabalharem juntas.</p>
+<ul>
+<li><strong>Você procura palavras pela forma.</strong> Com um Segredo cheio de lacunas e uma categoria, a cabeça corre atrás de palavras que cabem naquele tamanho e naquelas letras. É busca de vocabulário de verdade, não decoreba.</li>
+<li><strong>Você aprende quais letras a língua mais usa.</strong> O favo põe as frequentes na borda e as raras no meio. Em poucas partidas, você sente a diferença.</li>
+<li><strong>Você soletra.</strong> O favo usa só as letras de A a Z, sem acento: Brasília vira BRASILIA. Para completar o Segredo, você precisa saber como a palavra se escreve.</li>
+<li><strong>Você conhece palavras novas.</strong> A categoria muda todo dia, com temas como Geografia, História e Português. Um Segredo que você não conhecia vira palavra nova no repertório.</li>
+</ul>
+<p>Por isso o favo também funciona na escola. A página <a href="/secret-of-bees/professores/">Para professores</a> traz uma atividade pronta, e os <a href="/secret-of-bees/desafios/">desafios para imprimir</a> levam o favo para o papel.</p>
+
+<h2>Onde jogar o Campo Minado de palavras</h2>
+<p>O jeito mais rápido é o <a href="https://diario.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog-campo-minado" rel="noopener">Desafio diário</a>, grátis no navegador. Todo dia tem um Desafio novo, o mesmo para todo mundo que joga em português, em quatro níveis: Iniciante, Intermediário, Avançado e Expert. São 10 fases por nível e uma tentativa por dia em cada um.</p>
+<p>Nunca jogou? Comece pelo Iniciante: um Segredo só, num favo de 19 casas. Ali o Hug, o beija-flor professor, dá dicas sobre os números da tela, e um toque num número aberto acende os vizinhos dele, com a conta por extenso: "2: duas destas células são letras certas".</p>
+<p>Prefere o celular ou o PC? O Melbees: The Secret of Bees também está na <a href="https://apps.apple.com/app/id6824653080" rel="noopener">App Store</a>, para iPhone, no <a href="https://play.google.com/store/apps/details?id=com.melbees.secretofbees&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dblog-campo-minado" rel="noopener">Google Play</a> e na <a href="https://apps.microsoft.com/detail/9N72MD72DQBP?cid=site" rel="noopener">Microsoft Store</a>, para Windows. E se quiser companhia, dá para <a href="/blog/desafie-um-amigo-ao-vivo/">desafiar um amigo ao vivo no Duelo</a>.</p>
+<p>No fim, a graça é a mesma do clássico: olhar para um número, cruzar com outro e ver a resposta aparecer. Só que, no Melbees, o que aparece é uma palavra.</p>
