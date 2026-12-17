@@ -12,7 +12,25 @@ estado: publicado
 
 <p>A daily puzzle has one job: be the same puzzle for everybody. If your board is easier than mine, we aren't competing. We're playing two different games and being polite about it.</p>
 
-<p>In Melbees, everyone playing in the same language gets the same three challenges each day. Android, iPhone, Windows, browser. Bit for bit the same, not "close enough". That rule is where Inside the Hive, our behind-the-scenes series, begins.</p>
+<p>In Melbees, everyone playing in the same language gets the same daily challenges. There are four, one per level. Android, iPhone, Windows, browser. Bit for bit the same, not "close enough". That rule is where Inside the Hive, our behind-the-scenes series, begins.</p>
+
+<h2>What has to match</h2>
+
+<p>Each level has its own board, and they come in four sizes:</p>
+
+<table>
+<thead><tr><th>Level</th><th>Words per phase</th><th>Hexes on the board</th><th>Phase clock</th></tr></thead>
+<tbody>
+<tr><td>Beginner</td><td>1</td><td>19</td><td>2:00</td></tr>
+<tr><td>Intermediate</td><td>2</td><td>37</td><td>2:30</td></tr>
+<tr><td>Advanced</td><td>3</td><td>61</td><td>3:00</td></tr>
+<tr><td>Expert</td><td>4</td><td>91</td><td>3:30</td></tr>
+</tbody>
+</table>
+
+<p>In the browser, beating Intermediate unlocks Advanced, and Expert is only in the app.</p>
+
+<p>A challenge runs 10 phases. In every one, the words, the letters that start open and the foes' hiding spots all have to match. Even the cards you're offered between phases come from the seed, based on the ones you already hold. Move one letter and it's a different game. New here? <a href="/en/secret-of-bees/how-to-play/">Here's how to play</a>.</p>
 
 <h2>One number in, one honeycomb out</h2>
 
@@ -22,26 +40,79 @@ estado: publicado
 
 <p>The randomness comes from a generator spelled out step by step in the game's spec. Every device follows the same one.</p>
 
+<h2>Try it on paper</h2>
+
+<p>Grab a pencil. This is a much smaller version of the game's recipe:</p>
+
+<ol>
+<li>Pick a seed from 0 to 15.</li>
+<li>Multiply it by 5 and add 3.</li>
+<li>Divide by 16 and keep only the remainder.</li>
+<li>Turn the remainder into a letter: 0 is A, 1 is B, 2 is C, all the way to 15, which is P.</li>
+<li>For the next letter, run it again with that remainder as the seed.</li>
+</ol>
+
+<p>Start from seed 7:</p>
+
+<table>
+<thead><tr><th>In</th><th>Calculation</th><th>Remainder after dividing by 16</th><th>Letter</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>7 × 5 + 3 = 38</td><td>6</td><td>G</td></tr>
+<tr><td>6</td><td>6 × 5 + 3 = 33</td><td>1</td><td>B</td></tr>
+<tr><td>1</td><td>1 × 5 + 3 = 8</td><td>8</td><td>I</td></tr>
+<tr><td>8</td><td>8 × 5 + 3 = 43</td><td>11</td><td>L</td></tr>
+</tbody>
+</table>
+
+<p>G, B, I, L. Start with 7 ten years from now and you'll still get G, B, I, L. Got something else? Check your math.</p>
+
+<p>Your turn. Which four letters does seed 3 give you?</p>
+
+<details><summary>Show the answer</summary><p>C, N, E, H. The work: 3 × 5 + 3 = 18, remainder 2 (C). 2 × 5 + 3 = 13, remainder 13 (N). 13 × 5 + 3 = 68, remainder 4 (E). 4 × 5 + 3 = 23, remainder 7 (H).</p></details>
+
+<h2>The seed of the day</h2>
+
+<p>For the Daily Challenge, the date and the level go into the calculation that makes the seed. Your device builds the board by itself and never downloads it from anywhere. That's why the Daily opens in the app even when you're offline.</p>
+
+<p>There's one date for the whole planet, too: the day flips at midnight UTC. In New York in December, that's 7 p.m. Night owls can finish today's and start tomorrow's in one sitting.</p>
+
 <h2>0.1 + 0.2 is not 0.3</h2>
 
-<p>Ask an ordinary program for that sum and you get 0.30000000000000004. It isn't broken. Computers store most fractions as very good guesses.</p>
+<p>Type 0.1 + 0.2 into your browser's console and you'll get 0.30000000000000004. It isn't broken. Computers store most fractions as very good guesses.</p>
 
-<p>In a calculator, who cares. In a game where every device has to land on the same spot, it's an argument I'd rather not start.</p>
+<p>It gets worse: the order matters. Add 0.1 and 0.2, then 0.3, and you get 0.6000000000000001. Add 0.2 and 0.3 first, then 0.1, and you get 0.6. Same numbers, two answers.</p>
 
-<p>So fractions are banned from anything that touches the board or the score. Time is whole milliseconds. Pollen, the number you see on a hex, counts the right letters next door. It runs from 0 to 6, and nobody has ever met half a letter.</p>
+<p>On a calculator, who cares? In a game where every device has to land on the same spot, it's an argument I'd rather not start.</p>
+
+<p>So fractions are banned from anything that touches the board or the score. Time is whole milliseconds: a minute and a half becomes 90,000 milliseconds. Pollen, <a href="/en/blog/how-to-read-the-pollen-numbers/">the number you see on a hex</a>, is whole too. It runs from 0 to 6, at most one per neighbor, and nobody has ever met half a neighbor.</p>
 
 <h2>The server plays your game again</h2>
 
-<p>Every game leaves a log of its moves. On the online ranking, which is part of Premium, a time counts only after the server replays the whole game from that log and reaches the same ending.</p>
+<p>In the Daily Challenge, the game records each move and how far into the phase you made it. Before your time makes it onto the day's leaderboard, the server replays the whole game from that log and has to reach the same ending.</p>
 
 <p>The server trusts you about as much as Lil does, and Lil trusts nobody.</p>
 
+<p>No video, no screenshot. The seed builds the board, the log says what you did and when, and everything else follows. If it doesn't add up, the time doesn't go in.</p>
+
 <p>Imagine setting a personal best only to have the server check your run on a different board.</p>
+
+<h2>When the board is different on purpose</h2>
+
+<ul>
+<li><strong>Another language:</strong> different words, so a different board.</li>
+<li><strong>Another level:</strong> each one has its own seed. Expert isn't Beginner with extra hexes.</li>
+<li><strong>Another day:</strong> new date, new seed.</li>
+<li><strong>Another version of the game:</strong> changes to the day's words or to the rules can change the board too. Comparing times with a friend? Update both games first.</li>
+</ul>
+
+<p>Otherwise it's the same board, and the better player wins. The <a href="/en/secret-of-bees/strategy/">strategy guide</a> has tips and solved boards.</p>
 
 <h2>One codebase, one rule</h2>
 
 <p>I've been a software architect for more than 20 years, and I built Melbees on my own in my spare time. The same code that builds your board runs on the server to check your game. One rule, written once, true everywhere.</p>
 
-<p>Today's is up: <a href="https://daily.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog">play the Daily Challenge</a>, then send it to a friend. Play in the same language and you'll get the same board. Good luck finding an excuse.</p>
+<p>Today's is up: <a href="https://daily.melbees.games/?utm_source=site&amp;utm_medium=web&amp;utm_campaign=blog">play the Daily Challenge</a>, then send it to a friend. Same level, same language, same version: same board. Good luck finding an excuse.</p>
 
-<details><summary>Question: Is the Melbees Daily Challenge the same for everyone?</summary><p>Yes. Everyone playing in the same language gets the same three challenges each day, on any device. Each language has its own boards.</p></details>
+<details><summary>Question: Is the Melbees Daily Challenge the same for everyone?</summary><p>Yes. Everyone playing in the same language gets the same challenges each day, one per level, on any device running the same version of the game. Expert is only in the app. Each language has its own boards.</p></details>
+
+<details><summary>Question: When does the Melbees Daily Challenge change?</summary><p>At midnight UTC. In New York that's 7 p.m. in winter and 8 p.m. in summer.</p></details>
