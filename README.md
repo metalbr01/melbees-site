@@ -74,9 +74,14 @@ Página `campo-minado` (`/ferramentas/campo-minado/`, `/en/tools/minesweeper/`, 
 O AdSense recusou o melbees.games por "conteúdo de baixo valor" (06/11, 17/11, 04/12). Em 14/12 os artigos de onda longe do jogo
 (GTA VI, speedrun de outros jogos, Halloween, CCXP, Game Awards, datas) viraram `arquivado`. Todo artigo novo publicado segue:
 
-- **Assunto:** jogos de palavras, puzzles, vocabulário, abelhas e ciência do jogo, educação com o Melbees ou o próprio jogo. Pauta de
-  onda só se ligar ao jogo no texto; senão nasce `arquivado` (fica no ar para as redes, fora do índice).
-- **Profundidade:** 900 palavras ou mais de texto próprio (dado, exemplo resolvido, tabela, exercício com resposta em `<details>`).
+- **Critério de qualidade, não de tema (Leonardo, 17/12/2026; troca a regra de onda de 14/12):** entra no índice (`publicado`)
+  o artigo com 900 palavras ou mais de texto próprio e com algo que só a gente tem: opinião ou experiência do autor, dado,
+  exemplo resolvido, tabela ou exercício com resposta em `<details>`. Vale para qualquer assunto, filme e onda incluídos. Nota
+  de onda curta, sem essa profundidade, nasce `arquivado` (fica no ar para as redes, fora do índice). O tema que mais ajuda
+  continua sendo o do jogo: jogos de palavras, puzzles, vocabulário, abelhas e ciência do jogo, educação com o Melbees.
+- **Os arquivados até 17/12** ficam como estão até a resposta do AdSense à revisão pedida em 14/12 (Marketing#41). Com a
+  resposta, voltam os que passam no critério, e os de 700 palavras ou mais que valem a pena ganham texto. Rever este critério
+  com a resposta do AdSense ou, sem ela, em 15/01/2027.
 - **Cabeçalho:** `titulo` de 50 a 70 caracteres com a busca principal primeiro; `descricao` de 130 a 160; `autor: Melbees Dev`;
   `traducao` quando houver o par pt/en; `atualizado` a cada mudança real.
 - **Links:** ao menos 3 internos no corpo (Como jogar, Estratégia, outro artigo), o Diário do idioma no corpo (pt
