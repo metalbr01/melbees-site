@@ -1011,6 +1011,69 @@ test('blog: an archived article keeps its page, noindex and without ads, and lea
   checkBlogPages(site);
 });
 
+// Marketing#111 (Leonardo, 21/12/2026): nada nasce arquivado. These are the 38 articles archived on that day. An entry
+// that goes back to publicado needs no edit here; a new one enters only as the exit of an old article, with his yes.
+const ARQUIVADOS = new Set([
+  'en/day-of-the-dead-meaning',
+  'en/game-awards-2026-gta-vi-wins-on-hype',
+  'en/gta-vi-100-hours-or-5-minutes',
+  'en/gta-vi-games-to-play-with-friends',
+  'en/gta-vi-memes-sick-day-internship-30-fps',
+  'en/gta-vi-what-to-play-while-it-downloads',
+  'en/gta-vi-why-the-hype-was-so-big',
+  'en/halloween-origin',
+  'en/speedrun-any-percent-100-glitchless-explained',
+  'en/speedrun-gta-series-history',
+  'en/speedrun-gta-vi-speedrun',
+  'en/speedrun-oldest-world-record-portal-2-coop',
+  'en/speedrun-summoning-salt-new-video-minecraft',
+  'en/speedrun-zelda-ocarina-remake',
+  'pt/ccxp-2026-o-hype-mudou-de-lugar',
+  'pt/dia-de-muertos-origem-e-significado',
+  'pt/doces-ou-travessuras-origem',
+  'pt/dunesday-vingadores-duna-mesma-semana',
+  'pt/game-awards-2026-cravamos-gta-vi-jogo-do-ano',
+  'pt/game-awards-2026-gta-vi-leva-pelo-hype',
+  'pt/geminideas-2026-como-ver-no-brasil',
+  'pt/gta-vi-100-horas-ou-5-minutos',
+  'pt/gta-vi-a-mel-e-o-trailer',
+  'pt/gta-vi-jogos-para-jogar-com-amigos',
+  'pt/gta-vi-memes-pedi-folga-estagio-30-fps',
+  'pt/gta-vi-o-que-jogar-enquanto-baixa',
+  'pt/gta-vi-por-que-a-espera-foi-tao-grande',
+  'pt/origem-do-halloween',
+  'pt/sexta-feira-13-por-que-da-azar',
+  'pt/speedrun-any-100-glitchless-por-que-recordes-diferentes',
+  'pt/speedrun-gta-serie-historia',
+  'pt/speedrun-gta-vi-tem-speedrun',
+  'pt/speedrun-jogo-com-mais-corredores-celeste',
+  'pt/speedrun-minecraft-tem-speedrun',
+  'pt/speedrun-novo-video-summoning-salt-minecraft',
+  'pt/speedrun-recorde-mundial-mais-antigo-portal-2-coop',
+  'pt/speedrun-tempo-real-ou-tempo-do-jogo',
+  'pt/speedrun-zelda-mais-novo',
+]);
+function nadaNasceArquivado(contentRoot) {
+  const fora = loadBlog(contentRoot).archived.map(a => `${a.lang}/${a.slug}`).filter(k => !ARQUIVADOS.has(k)).sort();
+  assert.deepEqual(fora, [], `Nada nasce \`arquivado\` (Marketing#111): ${fora.join(', ')}. Artigo novo se completa e vai para \`publicado\`; o que não rende artigo vira post de rede. \`arquivado\` é só saída de artigo antigo, com o motivo, o que falta para voltar e o sim do Leonardo; só então entra em ARQUIVADOS (tests/site.test.mjs).`);
+}
+
+test('blog: no article is born arquivado: the committed archived ones are all on the closed list (Marketing#111)', () => {
+  nadaNasceArquivado(path.join(root, '_fonte/conteudo'));
+});
+
+test('blog: the arquivado lock refuses a new archived article and lets a listed one return to publicado (Marketing#111)', () => {
+  const site = makeSite({ 'pt/origem-do-halloween': article({ state: 'arquivado' }), 'pt/artigo-novo': article() });
+  const check = () => nadaNasceArquivado(path.join(site.dir, '_fonte/conteudo'));
+  try {
+    check();
+    site.set('pt/origem-do-halloween', article());
+    check();
+    site.set('pt/artigo-novo', article({ state: 'arquivado' }));
+    assert.throws(check, /Nada nasce `arquivado`.*pt\/artigo-novo/);
+  } finally { site.cleanup(); }
+});
+
 test('Como jogar is in the menu and the footer of every page; every indexable fixed page has a descriptive title and structured data (Marketing#96)', () => {
   const titles = new Set();
   for (const item of generated) {

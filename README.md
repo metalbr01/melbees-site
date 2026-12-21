@@ -47,7 +47,7 @@ estado: rascunho
 ```
 
 - Uma chave por linha, no formato `chave: valor`. O valor vai até o fim da linha (pode ter `:`; não há valor em várias linhas nem aspas). Linhas em branco e linhas que começam com `#` são ignoradas.
-- `estado` é obrigatório: `rascunho`, `publicado` ou `arquivado`. Rascunho nunca gera página, lista, item de RSS, entrada de sitemap nem link de tradução; ele só precisa ter o cabeçalho bem formado. Arquivado (Marketing#96, 14/12/2026) é o artigo que sai do índice sem quebrar o link já compartilhado: a página continua no mesmo endereço, valida como publicada, mas é `noindex`, não leva a tag do AdSense e fica fora do índice, das categorias, do RSS, do sitemap, do hreflang, da faixa da home e do "Continue lendo". Só existe num idioma que tem artigo publicado.
+- `estado` é obrigatório: `rascunho`, `publicado` ou `arquivado`. Rascunho nunca gera página, lista, item de RSS, entrada de sitemap nem link de tradução; ele só precisa ter o cabeçalho bem formado. Arquivado (Marketing#96, 14/12/2026) é o artigo que sai do índice sem quebrar o link já compartilhado: a página continua no mesmo endereço, valida como publicada, mas é `noindex`, não leva a tag do AdSense e fica fora do índice, das categorias, do RSS, do sitemap, do hreflang, da faixa da home e do "Continue lendo". Só existe num idioma que tem artigo publicado. Nada nasce `arquivado` (Leonardo, 21/12/2026, Marketing#111): ele é só saída de artigo antigo, com o motivo, o que falta para voltar e o sim do Leonardo (ver o Guia de SEO para artigo novo).
 - `titulo`, `descricao`, `publicado` e `categorias` são obrigatórios em artigo publicado. `atualizado` é opcional e, sem ele, vale a data de `publicado`; as duas datas aparecem sempre na página. As datas são `AAAA-MM-DD`, reais, e `atualizado` não pode ser anterior a `publicado`. Não há agendamento: `publicado` com data futura sai na hora.
 - `categorias` é uma lista separada por vírgula com ids do registro `blogCategories` em `_fonte/site.mjs`: `ciencia`, `educacao`, `cultura`, `puzzle`, `jogos`, `musical`, `news` (sem repetir). Um artigo pode ter várias: cada uma vira um selo, o artigo aparece na página de cada categoria, e a primeira dá a cor do cartão e do cabeçalho, o anfitrião (um diferente por categoria, decisão do Owner de 18/11/2026: Hug em ciência, Lil em educação, Flo em cultura, Dot em puzzle, Red em jogos, Mel em musical, Lum em news), o breadcrumb e a categoria canônica de "Continue lendo". O registro guarda nome e slug por idioma (pt, en, es e fr já preenchidos), cor de fundo e do selo, e o anfitrião. A chave antiga `serie` é recusada com uma mensagem que aponta `categorias`.
 - `balao` (opcional, 1 a 120 caracteres, texto simples) é a frase do balão do anfitrião no cabeçalho; sem ele não há balão. Passa pelo `bannedCopy`.
@@ -75,13 +75,18 @@ O AdSense recusou o melbees.games por "conteúdo de baixo valor" (06/11, 17/11, 
 (GTA VI, speedrun de outros jogos, Halloween, CCXP, Game Awards, datas) viraram `arquivado`. Todo artigo novo publicado segue:
 
 - **Critério de qualidade, não de tema (Leonardo, 17/12/2026; troca a regra de onda de 14/12):** entra no índice (`publicado`)
-  o artigo com 900 palavras ou mais de texto próprio e com algo que só a gente tem: opinião ou experiência do autor, dado,
-  exemplo resolvido, tabela ou exercício com resposta em `<details>`. Vale para qualquer assunto, filme e onda incluídos. Nota
-  de onda curta, sem essa profundidade, nasce `arquivado` (fica no ar para as redes, fora do índice). O tema que mais ajuda
-  continua sendo o do jogo: jogos de palavras, puzzles, vocabulário, abelhas e ciência do jogo, educação com o Melbees.
-- **Os arquivados até 17/12** ficam como estão até a resposta do AdSense à revisão pedida em 14/12 (Marketing#41). Com a
-  resposta, voltam os que passam no critério, e os de 700 palavras ou mais que valem a pena ganham texto. Rever este critério
-  com a resposta do AdSense ou, sem ela, em 15/01/2027.
+  o artigo com texto próprio e com algo que só a gente tem: opinião, experiência, dado, exemplo resolvido, tabela ou exercício
+  com resposta em `<details>`. Vale para qualquer assunto, filme e onda incluídos. O tema que mais ajuda continua sendo o do
+  jogo: jogos de palavras, puzzles, vocabulário, abelhas e ciência do jogo, educação com o Melbees.
+- **Regra de arquivamento (Leonardo, 21/12/2026, Marketing#111):**
+  - Nada nasce `arquivado`: decide-se na pauta; o que não rende artigo que ajude o site vira post de rede.
+  - Começou, vai até `publicado`: texto curto se completa antes do ship.
+  - 900 palavras é meta de trabalho, não motivo para arquivar; o que decide é ter algo só nosso (opinião, experiência, dado,
+    exemplo resolvido).
+  - `arquivado` é só saída de artigo antigo, com o motivo, o que falta para voltar e o sim do Leonardo.
+- **Os 38 arquivados** estão em triagem na Marketing#111: cada um volta ou fica fora com motivo escrito. Um teste guarda a
+  lista deles (`ARQUIVADOS` em `tests/site.test.mjs`) e recusa `arquivado` fora dela. Rever o critério com a resposta do
+  AdSense à revisão pedida em 14/12 (Marketing#41) ou, sem ela, em 15/01/2027.
 - **Cabeçalho:** `titulo` de 50 a 70 caracteres com a busca principal primeiro; `descricao` de 130 a 160; `autor: Melbees Dev`;
   `traducao` quando houver o par pt/en; `atualizado` a cada mudança real.
 - **Links:** ao menos 3 internos no corpo (Como jogar, Estratégia, outro artigo), o Diário do idioma no corpo (pt
