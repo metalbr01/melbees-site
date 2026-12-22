@@ -85,11 +85,21 @@
 .post-body figure{display:flex;flex-direction:column;gap:8px;margin-block:24px}
 .post-body img{border-radius:16px;max-width:min(100%,480px);max-height:560px;width:auto;height:auto}
 .post-body figcaption{font-size:14px;color:var(--ink3);line-height:1.45}
+/* two gamer characters comment on game articles (Marketing#111): Lil likes 16-bit, Dot likes 3D; picture in CSS, so it never becomes the card thumbnail */
+.post-body .opina{position:relative;margin-block:20px 0;padding:14px 18px 14px 92px;min-height:100px;background:var(--surface);border:2px solid var(--border);border-radius:22px}
+.post-body .opina::before{content:"";position:absolute;left:14px;top:16px;width:66px;height:66px;background:center/contain no-repeat}
+.post-body .opina-lil::before{background-image:url(/assets/blog/hosts/lil.webp)}
+.post-body .opina-dot::before{background-image:url(/assets/blog/hosts/dot.webp)}
+.post-body .opina p{margin:0}
+.post-body .opina p.quem{font-family:var(--font-display);font-weight:800;margin-bottom:4px}
 .post-body blockquote{margin:20px 0 0;padding:4px 18px;border-left:4px solid var(--honey)}
 .post-body table{border-collapse:collapse;width:100%}
 .post-body th,.post-body td{border:1px solid var(--border);padding:8px 12px;text-align:left}
 /* quiz and puzzle answers: a closed card with a hexagon question mark, answer inside */
 .post-body details{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 18px;box-shadow:0 2px 8px rgba(46,31,10,.08)}
+/* Lum comments on animation (firefly, third .opina voice) */
+.post-body .opina-lum::before{background-image:url(/assets/blog/hosts/lum.webp)}
+.post-body .opina p:not(.quem)+p{margin-top:10px}
 .post-body details+details{margin-top:12px}
 .post-body summary{list-style:none;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:600}
 .post-body summary::-webkit-details-marker{display:none}
