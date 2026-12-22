@@ -156,6 +156,11 @@
     {
       "build": 2026113000,
       "update": "mandatory"
+    },
+    {
+      "build": 2026121903,
+      "update": "optional",
+      "min_build": 1
     }
   ]
 }
