@@ -115,6 +115,11 @@
       "build": 49,
       "update": "optional",
       "min_build": 1
+    },
+    {
+      "build": 50,
+      "update": "optional",
+      "min_build": 1
     }
   ],
   "ios": [
