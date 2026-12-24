@@ -11,7 +11,7 @@
     "styles": "",
     "description": "Learn to play Melbees, read Pollen with strategy, print the six Paper Honeycomb challenges and use the game in the classroom.",
     "recursos": "<section class=\"resources\"><div class=\"wrap editorial\"><h2>Learn, practice and bring it to the classroom</h2><p>Melbees fits in one sentence: on each hex you match or discard the letter, the Pollen number counts the right letters among its neighbors, and a mistake costs a petal. To go beyond that sentence:</p>\n<ul><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/how-to-play/\">How to play.</a></strong> The Daily Challenge, the honeycomb, what the number tells you, petals and what changes from one day to the next. Start with Beginner: one word, a small honeycomb.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/strategy/\">Strategy.</a></strong> Reasoning from the simplest to the subtlest, with three examples solved step by step on real game honeycombs.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/puzzles/\">Printable challenges.</a></strong> Six Paper Honeycomb boards, with Language Arts, Geography and Literature words, and an answer key.</li><li><strong><a class=\"keep-src\" href=\"/en/secret-of-bees/professores/\">For teachers.</a></strong> A 10- to 20-minute activity, per student or in pairs, that brings vocabulary and reasoning together. The answer key has each word's definition, for the discussion afterward.</li><li><strong><a class=\"keep-src\" href=\"/en/tools/minesweeper/\">Minesweeper.</a></strong> Play the classic logic game in your browser, with explained hints from Hug.</li></ul></div></section>",
-    "seoTitle": "Melbees: Hangman meets Minesweeper on a honeycomb, free in your browser"
+    "seoTitle": "Melbees: Hangman meets Minesweeper on a honeycomb, play free online"
   },
   "home/es": {
     "title": "Melbees",
@@ -28,24 +28,28 @@
     "seoTitle": "Melbees : le Pendu rencontre le Démineur sur un rayon de miel"
   },
   "jogo/pt": {
+    "description": "Jogo de palavras num favo de mel: Forca com a lógica do Campo Minado. Leia os números de Pólen e descubra o Segredo sem perder as pétalas.",
     "title": "Melbees: The Secret of Bees",
     "styles": "",
-    "seoTitle": "Melbees: The Secret of Bees, o jogo de palavras e lógica num favo de mel"
+    "seoTitle": "Melbees: The Secret of Bees, jogo de palavras e lógica"
   },
   "jogo/en": {
+    "description": "A word game on a honeycomb: Hangman with Minesweeper logic. Read the Pollen numbers and uncover the Secret before you run out of petals.",
     "title": "Melbees: The Secret of Bees",
     "styles": "",
     "seoTitle": "Melbees: The Secret of Bees, the word and logic game on a honeycomb"
   },
   "jogo/es": {
+    "description": "Juego de palabras en un panal: el Ahorcado con la lógica del Buscaminas. Lee los números de Polen y descubre el Secreto sin perder los pétalos.",
     "title": "Melbees: The Secret of Bees",
     "styles": "",
     "seoTitle": "Melbees: The Secret of Bees, el juego de palabras y lógica en un panal"
   },
   "jogo/fr": {
+    "description": "Jeu de mots sur un rayon de miel : le Pendu avec la logique du Démineur. Lisez les nombres de Pollen et trouvez le Secret avant le dernier pétale.",
     "title": "Melbees: The Secret of Bees",
     "styles": "",
-    "seoTitle": "Melbees: The Secret of Bees, le jeu de mots et de logique sur un rayon de miel"
+    "seoTitle": "Melbees: The Secret of Bees, jeu de mots et de logique"
   },
   "professores/pt": {
     "title": "Favo de papel: 6 desafios para imprimir · Melbees",

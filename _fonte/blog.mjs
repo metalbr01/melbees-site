@@ -386,7 +386,8 @@ export function headParts(blog, page) {
       ],
     }));
     if (a.video) extra.push(`<script src="/assets/blog.js" defer></script>`);
-    return { title: `${a.title} · Melbees`, description: a.description, ogtype: 'article', image, extra: '\n' + extra.join('\n') };
+    // Past 70 characters the site name is dropped (Google shows it on its own).
+    return { title: `${a.title} · Melbees`.length > 70 ? a.title : `${a.title} · Melbees`, description: a.description, ogtype: 'article', image, extra: '\n' + extra.join('\n') };
   }
   if (page.items.some(a => a.video) || page.featured?.some(a => a.video)) extra.push(`<script src="/assets/blog.js" defer></script>`);
   if (page.items.length) extra.push(jsonScript({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: page.kind === 'category' ? `${categoryName(page.category, lang)} · ${labels[lang].blog}` : labels[lang].blog, url: origin + page.path, inLanguage: htmlLang[lang], mainEntity: { '@type': 'ItemList', itemListElement: [...(page.featured || []), ...page.items].map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: origin + articlePath(a), name: a.title })) } }));
