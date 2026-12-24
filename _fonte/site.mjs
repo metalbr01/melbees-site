@@ -93,7 +93,7 @@ export const pages = [
 export const byId = Object.fromEntries(pages.map(p => [p.id, p]));
 // Last real change of each page's text (any language), the <lastmod> of its sitemap entries and the dateModified of its
 // structured data. Update the date when the page's content changes (Marketing#96).
-export const pageUpdated = { home: '2026-12-24', jogo: '2026-12-24', professores: '2026-11-07', speedrun: '2026-11-28', imprensa: '2026-11-07', 'como-jogar': '2026-11-07', estrategia: '2026-11-07', desafios: '2026-11-07', 'campo-minado': '2026-11-22', sobre: '2026-11-07', contato: '2026-11-07', privacidade: '2026-12-14', termos: '2026-11-07' };
+export const pageUpdated = { home: '2026-12-24', jogo: '2026-12-24', professores: '2026-11-07', speedrun: '2026-11-28', imprensa: '2026-11-07', 'como-jogar': '2026-11-07', estrategia: '2026-11-07', desafios: '2026-11-07', 'campo-minado': '2026-11-22', sobre: '2026-11-07', contato: '2026-11-07', privacidade: '2026-12-24', termos: '2026-11-07' };
 // The game in the stores (the VideoGame structured data of the game page).
 export const storeUrls = ['https://play.google.com/store/apps/details?id=com.melbees.secretofbees', 'https://apps.apple.com/app/id6824653080', 'https://apps.microsoft.com/detail/9N72MD72DQBP'];
 export const redirects = [

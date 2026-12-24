@@ -99,6 +99,7 @@ test('indexable pages carry exactly one AdSense tag for the ads.txt publisher; n
     const head = /<head>([\s\S]*?)<\/head>/.exec(html)[1];
     const noindex = Boolean(item.redirect) || item.page.id === '404';
     assert.equal(head.split(tag).length - 1, noindex ? 0 : 1, item.file);
+    assert.equal(head.split('<script src="/assets/analytics.js" defer></script>').length - 1, 1, item.file);
     assert.equal(html.split('googlesyndication').length - 1, noindex ? 0 : 1, item.file);
   }
 });
