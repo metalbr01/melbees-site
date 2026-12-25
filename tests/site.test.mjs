@@ -984,7 +984,7 @@ test('Discord: one invite per place (footer, blog lists, articles) and placehold
   for (const p of blogGenerated.pages) {
     const html = read(p.file);
     if (p.kind === 'article') assert.ok(html.includes(`href="${url('blogArtigo')}"`) && html.includes(blogText[p.lang].discordArticle), `${p.file}: blogArtigo`);
-    else assert.ok(html.includes(`href="${url('blogPagina')}"`), `${p.file}: blogPagina`);
+    else if (p.kind !== 'redirect') assert.ok(html.includes(`href="${url('blogPagina')}"`), `${p.file}: blogPagina`);
   }
   const site = makeSite({ 'pt/um-artigo': article(), 'en/an-article': article({ title: 'Test title', description: 'Test description.' }) });
   try {

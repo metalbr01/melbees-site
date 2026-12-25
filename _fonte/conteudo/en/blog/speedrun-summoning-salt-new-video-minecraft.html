@@ -1,29 +1,75 @@
 ---
-titulo: I've never played much Minecraft, but I fell down the RNG hole
-descricao: A Summoning Salt video on Minecraft speedrunning and a Veritasium one sent me into RNG: why the seed decides so much, and why a computer doesn't generate truly random numbers.
+titulo: Minecraft speedrunning: I’m on team random seed
+descricao: 31.852 seconds on a hand-picked world, almost 4 minutes on a random one. How Minecraft speedrunning works, and why a computer’s random isn’t that random.
 publicado: 2026-11-22
-atualizado: 2026-11-28
+atualizado: 2026-12-25
 categorias: speedrun, jogos, ciencia
 balao: Same seed, same sequence: a computer's random isn't that random.
 video: _4iuMoJVChg
 traducao: pt/speedrun-novo-video-summoning-salt-minecraft
 autor: Melbees Dev
-estado: arquivado
+estado: publicado
 ---
-<p>I've never played much Minecraft, but my daughter does. She loves the creative side of the game, and when I asked what she sees in it, the answer came right away: "It encourages creativity. It lets me create things I can't create in real life."</p>
-<p>So it was a surprise when I watched Summoning Salt's new video, <em>Minecraft Speedrunning: A Brief History</em>, published November 14 and 73 minutes long. Plenty of games have speedruns, and Minecraft, one of the most played games in the world, wasn't going to be left out. But I always saw Minecraft as a fun way to pass the time, not something competitive. It was great to see that new side of it. And it sent me straight into a computer science question: is the game's random actually random? Nope.</p>
+<p>In Minecraft speedrunning I'm on the random seed side: the fun is in the unexpected, not in a memorized map. I've never played much Minecraft, but my daughter does. She loves the creative side of the game, and when I asked what she sees in it, the answer came right away: "It encourages creativity. It lets me create things I can't create in real life."</p>
+<p>So it was a surprise when I watched Summoning Salt's documentary, <a href="https://www.youtube.com/watch?v=_4iuMoJVChg" rel="noopener"><em>Minecraft Speedrunning: A Brief History</em></a>, 73 minutes long. Plenty of games have speedruns, and Minecraft, one of the most played games in the world, wasn't going to be left out. But I always saw Minecraft as a fun way to pass the time, not something competitive. It was great to see that new side of it. And one thing decides everything there: the world you land in. It sent me straight into a computer science question: if the game picks a random seed, how do speedrunners figure out where a stronghold is before they've even seen it?</p>
 
-<h2>RNG, and the seed that decides everything</h2>
-<p>Like in a lot of games, Minecraft speedrunning leans hard on <strong>RNG</strong>. That's what speedrunners call the differences from one run to the next: an item that moves, an enemy that acts differently, an event that changes order. The cause of those differences is the <strong>seed</strong>, a number the game uses to decide how that run will play out. In Minecraft, it draws the whole world. RNG stands for random number generator, and among speedrunners it also means a run's luck.</p>
-<p>The seed makes a huge difference. Even the best player in the world won't post a good time on a bad seed. That's why speedrun.com splits Minecraft: Java Edition runs by seed type. In <strong>Set Seed</strong>, the speedrunner picks the world before the attempt, with the best placement of structures and items, and practices the routes in that exact scenario. In <strong>Random Seed</strong>, the world comes from the game, and luck joins the equation. Two Any% records (finish the game as fast as possible), version 1.9+:</p>
+<h2>What the seed controls</h2>
+<p>Like in a lot of games, Minecraft speedrunning leans hard on <strong>RNG</strong>. That's what speedrunners call the differences from one run to the next: an item that moves, an enemy that acts differently, an event that changes order. The world <strong>seed</strong> is one part of that equation: a number the game uses to build the run. In Minecraft, it draws the whole world. RNG stands for random number generator, and among speedrunners it also means a run's luck.</p>
+<p>The seed makes a huge difference. Even the best player in the world won't post a good time on a bad seed. That's why <a href="https://www.speedrun.com/mc" rel="noopener">speedrun.com</a> splits Minecraft: Java Edition runs by seed type. In <strong>Set Seed</strong>, the speedrunner picks the world before the attempt, with the best placement of structures and items, and practices the routes in that exact scenario. In <strong>Random Seed</strong>, the world comes from the game, and luck joins the equation. Two Any% records (finish the game as fast as possible), version 1.9+:</p>
 <ul>
 <li><strong>Set Seed:</strong> 31.852 seconds of in-game time, from December 22, 2025. <a href="https://www.speedrun.com/mc/runs/mkr0xgxz" rel="noopener">See the run</a>.</li>
 <li><strong>Random Seed:</strong> 3 min 51.965 s of in-game time, from January 3, 2024. <a href="https://www.speedrun.com/mc/runs/y4kj54nm" rel="noopener">See the run</a>.</li>
 </ul>
-<p>Thirty-odd seconds on one side, almost four minutes on the other. And yes, the seed weighs on that gap. Runners on a set seed know the scenery by heart: they pick the seeds with the best maps, the closest structures and the best paths, and drill the same route over and over. That repetition builds muscle memory, and that, plus the right map, is how you get absurd times like 30 seconds.</p>
+<p>Those are times on the game's own clock. On a wall clock, the set seed record is 45.363 s. The gap between the <a href="/en/blog/speedrun-any-percent-100-glitchless-explained/#clocks">two clocks</a> is worth a read.</p>
+<p>The same speedrunner holds both records, playing 1.12 for Set Seed and 1.16.1 for Random Seed. And look at the second run's two clocks: that 3:51.965 of in-game time took 24:48.296 on the wall clock.</p>
+<p>On a set seed the speedrunner picks the best map, with the closest structures, and drills the same route until it's muscle memory. That, plus the right map, is how you get absurd times like 30 seconds.</p>
+
+<h2>Why I prefer random seeds</h2>
+<p>I'm not a fan of set seeds. The same map, drilled until it's muscle memory, rewards whoever memorized it. The best runs are the ones that hang on what nobody controls: luck, the unexpected, a player making do with what showed up.</p>
+<p>Now, when the point is for everyone to compete on the same stage, a shared seed makes perfect sense. That's what we do in our Daily Challenge.</p>
+
+<aside class="opina opina-lil"><p class="quem">Lil, team 16-bit</p><p>A random world, a timer and a calculator? In my day we wrote the route in a notebook, and the notebook did no math.</p></aside>
+<aside class="opina opina-dot"><p class="quem">Dot, team 3D</p><p>Check both clocks: the random seed run shows 3 min 51.965 s of in-game time and 24 min 48.296 s of wall time. Without naming the clock, the number says nothing.</p></aside>
+
+<h2>The categories</h2>
+<p>There are 9 full-game categories. The two big ones:</p>
+<ul>
+<li><strong>Any%.</strong> Beat the game and reach the credits; the clock stops when you step into the portal that leaves the End. It has subcategories (set or random seed, staying in one world or leaving it, version), so only compare times within the same combination.</li>
+<li><strong>All Advancements.</strong> Get every advancement in the game; the clock stops when the last one pops up. On version 1.6.4, with a set seed, one speedrunner got them all in 13:46.37 of in-game time (20:03.3 on the wall clock), on September 5, 2026. You have to send in the world file.</li>
+</ul>
+<p>The other seven:</p>
+<ul>
+<li><strong>Any% Glitchless:</strong> beat it with no glitches, as the name says. The board shows a 0.001 s time there, but it's just a placeholder, a site limitation. Not a record.</li>
+<li><strong>Any% Glitchless Co-op</strong> and <strong>All Advancements Co-op:</strong> in a group. For advancements, each one has to be done by at least one person, and nobody needs them all.</li>
+<li><strong>Any% Glitchless (Demo)</strong>, <strong>(Peaceful)</strong> and <strong>Any% (Peaceful):</strong> version or difficulty variations, the last two on peaceful mode.</li>
+<li><strong>Any% (Time Travel):</strong> time travel has to be part of the run, timed by the server clock.</li>
+</ul>
+
+<h2>Who runs it</h2>
+<p>All Advancements has 306 runs by 182 different speedrunners, the oldest from March 5, 2015. Of the 306 still on the board, 86 are from 2026, or 28%.</p>
+<figure>
+<svg role="img" aria-label="Bar chart of current All Advancements leaderboard runs by year: 2015 to 2019 11, 2020 17, 2021 40, 2022 49, 2023 15, 2024 36, 2025 52, 2026 86." viewBox="0 0 620 258" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="620" height="258" fill="#fff8e1"/>
+<text x="6" y="28" font-size="12" fill="#3b2a00">2015 to 2019</text><rect x="110" y="14" width="38" height="20" rx="3" fill="#e0a800"/><text x="154" y="29" font-size="12" fill="#3b2a00">11</text>
+<text x="6" y="56" font-size="12" fill="#3b2a00">2020</text><rect x="110" y="42" width="59" height="20" rx="3" fill="#e0a800"/><text x="175" y="57" font-size="12" fill="#3b2a00">17</text>
+<text x="6" y="84" font-size="12" fill="#3b2a00">2021</text><rect x="110" y="70" width="140" height="20" rx="3" fill="#e0a800"/><text x="256" y="85" font-size="12" fill="#3b2a00">40</text>
+<text x="6" y="112" font-size="12" fill="#3b2a00">2022</text><rect x="110" y="98" width="171" height="20" rx="3" fill="#e0a800"/><text x="287" y="113" font-size="12" fill="#3b2a00">49</text>
+<text x="6" y="140" font-size="12" fill="#3b2a00">2023</text><rect x="110" y="126" width="52" height="20" rx="3" fill="#e0a800"/><text x="168" y="141" font-size="12" fill="#3b2a00">15</text>
+<text x="6" y="168" font-size="12" fill="#3b2a00">2024</text><rect x="110" y="154" width="126" height="20" rx="3" fill="#e0a800"/><text x="242" y="169" font-size="12" fill="#3b2a00">36</text>
+<text x="6" y="196" font-size="12" fill="#3b2a00">2025</text><rect x="110" y="182" width="181" height="20" rx="3" fill="#e0a800"/><text x="297" y="197" font-size="12" fill="#3b2a00">52</text>
+<text x="6" y="224" font-size="12" fill="#3b2a00">2026</text><rect x="110" y="210" width="300" height="20" rx="3" fill="#b45f06"/><text x="416" y="225" font-size="12" fill="#3b2a00">86</text>
+<text x="6" y="250" font-size="11" fill="#3b2a00">Current All Advancements runs, by the date of the run.</text>
+</svg>
+<figcaption>Numbers as of December 21, 2026.</figcaption>
+</figure>
+<p>The board keeps only each person's best time for each set of rules. When someone improves, the old run drops off, which is why the older bars keep shrinking.</p>
+
+<h2>How to get in</h2>
+<p>Want to try a run without memorizing a map or using glitches? Pick Any% Glitchless, select Random Seed, then choose the Minecraft version you have installed.</p>
 
 <h2>Is a random seed actually random?</h2>
-<p>The speedrun community already knows it isn't. Even when it's picked at random, the seed feeds a deterministic world generation. So even without choosing the seed, you can use certain conditions of the run to work out where other items and structures are. So much so that one of the most controversial decisions in Minecraft speedrunning was allowing a calculator: you feed it your game state, and it tells you where the structure you're looking for is. Before that, speedrunners used a little lookup table. Hence the question: why should it be random, and why isn't it?</p>
+<p>The speedrun community already knows it isn't. Even when it's picked at random, the seed feeds a deterministic world generation. So even without choosing the seed, you can use certain conditions of the run to work out where other items and structures are. So much so that one of the most controversial decisions in Minecraft speedrunning was allowing a calculator. Before that, speedrunners used a little lookup table.</p>
+<p>Here's how it works: throw an Eye of Ender and measure the direction it flies. Move a little and do it again. Where those two lines cross is roughly where the stronghold should be. The calculator even accounts for how far off your aim might have been.</p>
 
 <h2>Then came Veritasium</h2>
 <p>A few days later, on the 18th, Veritasium published <a href="https://www.youtube.com/watch?v=uXuQF_PPg5U" rel="noopener"><em>Randomness is a lie. Let me explain</em></a>, which explains how computers generate random numbers, really pseudorandom ones. And it goes further: an ordinary software generator doesn't produce truly random numbers. There are documented cases of people who found the pattern of certain slot machine models and won more than expected. Minecraft and casinos have more in common than you'd think. Thanks to Summoning Salt and Veritasium for mixing video games and science.</p>
@@ -32,15 +78,11 @@ estado: arquivado
 <p>A computer doesn't roll dice. A pseudorandom generator starts from an initial number, the seed, and runs a calculation that spits out a sequence that looks random. With the same generator and the same sequence of calls, reusing the seed brings the same sequence back. That's how it works in the main programming languages, like Python and Java, the language Minecraft Java Edition was built in. It's right there in the <a href="https://docs.python.org/3/library/random.html" rel="noopener">docs for Python's <code>random</code> module</a>.</p>
 <p>Predicting what comes next is another step: from the outside, you need to know or reconstruct the generator's internal state. The Mersenne Twister, which Python uses, is deterministic, and the documentation itself says it isn't suitable for security or cryptography. Generators like this become predictable once the state is reconstructed; cryptographic ones are a different story. A machine with a weak generator has a pattern, and patterns can be found.</p>
 
-<h2>What if it isn't a calculation?</h2>
-<p>In March 2025, <em>Nature</em> published <a href="https://www.nature.com/articles/s41586-025-08737-1" rel="noopener"><em>Certified randomness using a trapped-ion quantum processor</em></a> (the open version is on <a href="https://arxiv.org/abs/2503.20498" rel="noopener">arXiv</a>), by JPMorganChase with Quantinuum and US labs. On a 56-qubit quantum computer, the authors certified 71,313 bits of entropy. In other words: quantum computing can give you a truly unpredictable result, certificate included.</p>
-<p>Is that the future of speedrunning? What if a game made certain events unpredictable even when you know the seed? With no pattern for the community to find, how would strategies change?</p>
-
-<h2>Seed in Minesweeper</h2>
+<h2>The first click in Minesweeper</h2>
 <p>Our <a href="/en/tools/minesweeper/">Minesweeper</a> uses a seed too. With the same seed, the same level and the same first-click square, you get the exact same board, and you can send the link to someone so they play it too.</p>
 
-<h2>Seed in Melbees: The Secret of Bees</h2>
-<p>In Melbees: The Secret of Bees, our main game, every regular run is born from a unique seed that the player doesn't control. That's why you can't replay a regular run. The Daily Challenge is different: its seed is shared by all players, so everyone plays the same honeycomb on the same day, and the runs become comparable across different people.</p>
+<h2>When everyone needs the same board</h2>
+<p>In Melbees: The Secret of Bees, our main game, every regular run is born from a unique seed that the player doesn't control. That's why you can't replay a regular run. The Daily Challenge is different: everyone playing in the same language, at the same level and on the same game version gets the same honeycomb on the same day, so the runs can be compared. How that works under the hood is in <a href="/en/blog/inside-the-hive-same-seed-same-honeycomb/">Inside the hive: same seed, same honeycomb</a>.</p>
 <p>And from the dev side? So far the seed hasn't helped us catch a single bug: none of ours ever depended on it. Its real job is marketing. When I want to show a specific secret word in a post, I use the seed to build that exact board and show the secret the way it looks in a normal run. The seed turned into an ad tool.</p>
-<p>Want to know if you're better or worse than your friend or a family member? Share the Daily Challenge with them and settle it on the same honeycomb. <a href="https://daily.melbees.games/">Play the Daily Challenge</a>.</p>
-<p>Sources: speedrun.com, <a href="https://www.nature.com/articles/s41586-025-08737-1" rel="noopener">Nature</a>, <a href="https://docs.python.org/3/library/random.html" rel="noopener">Python docs</a>.</p>
+<p>Want to know if you're better or worse than your friend or a family member? Send them the Daily Challenge, play in the same language and at the same level, and settle it. <a href="https://daily.melbees.games/">Play the Daily Challenge</a>.</p>
+<p>Sources: <a href="https://www.speedrun.com/mc" rel="noopener">speedrun.com</a>, <a href="https://docs.python.org/3/library/random.html" rel="noopener">Python docs</a>.</p>
