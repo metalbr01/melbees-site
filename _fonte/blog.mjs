@@ -9,7 +9,7 @@ export const RSS_LIMIT = 50;
 // arquivado (Marketing#96, 14/12/2026): the page stays online for the links already shared, but it is noindex, carries no
 // ad, and is left out of every list, feed, sitemap, hreflang set and "keep reading" block.
 export const STATES = ['rascunho', 'publicado', 'arquivado'];
-const KEYS = new Set(['titulo', 'descricao', 'publicado', 'atualizado', 'categorias', 'balao', 'galeria', 'video', 'traducao', 'destaque', 'autor', 'estado']);
+const KEYS = new Set(['titulo', 'descricao', 'publicado', 'atualizado', 'categorias', 'balao', 'galeria', 'video', 'traducao', 'destaque', 'autor', 'estado', 'destino']);
 const IMAGE_FILE = /^[a-z0-9][a-z0-9._-]*\.(?:webp|png|jpe?g)$/;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VIDEO = /^[A-Za-z0-9_-]{11}$/;
@@ -107,7 +107,9 @@ export function parseArticle(source, { lang, slug, file }) {
     if (!m || !languages.includes(m[1]) || m[1] === lang || !SLUG.test(m[2])) fail(`traducao "${item}": use idioma/slug de outro idioma (${languages.filter(l => l !== lang).join(', ')})`);
     return { lang: m[1], slug: m[2] };
   });
-  const article = { lang, slug, file, state: meta.estado, title: meta.titulo, description: meta.descricao, published: meta.publicado, updated: meta.atualizado, categories, balloon: meta.balao, gallery, video: meta.video, featured: meta.destaque === undefined ? undefined : Number(meta.destaque), author: meta.autor, translations, body };
+  // destino (Marketing#111): an old article whose text moved into another one of the same language; its address redirects there.
+  if (meta.destino !== undefined && (meta.estado !== 'arquivado' || !SLUG.test(meta.destino) || meta.destino === slug)) fail('destino é o slug de outro artigo do mesmo idioma e só vale com estado: arquivado');
+  const article = { lang, slug, file, destination: meta.destino, state: meta.estado, title: meta.titulo, description: meta.descricao, published: meta.publicado, updated: meta.atualizado, categories, balloon: meta.balao, gallery, video: meta.video, featured: meta.destaque === undefined ? undefined : Number(meta.destaque), author: meta.autor, translations, body };
   if (meta.estado === 'publicado' || meta.estado === 'arquivado') {
     for (const [key, value] of [['titulo', meta.titulo], ['descricao', meta.descricao], ['publicado', meta.publicado], ['categorias', categories.length]]) if (!value) fail(`${key} é obrigatório em artigo ${meta.estado}`);
     if (!body) fail('o corpo está vazio');
@@ -146,6 +148,10 @@ export function loadBlog(contentRoot, { pageSize = PAGE_SIZE } = {}) {
     if (!fs.existsSync(path.join(contentRoot, '..', '..', 'assets', 'blog', a.slug, g.file))) throw new Error(`${a.file}: galeria "${g.file}" não existe em assets/blog/${a.slug}/`);
   }
   const byKey = new Map(all.map(a => [`${a.lang}/${a.slug}`, a]));
+  for (const a of all) if (a.destination) {
+    a.target = byKey.get(`${a.lang}/${a.destination}`);
+    if (a.target?.state !== 'publicado') throw new Error(`${a.file}: destino "${a.destination}" tem de ser um artigo publicado em ${a.lang}`);
+  }
   // Translation groups: union of the links declared by published articles. A link to a draft is allowed and ignored.
   const parent = new Map();
   const find = a => { while (parent.get(a) !== a) { parent.set(a, parent.get(parent.get(a))); a = parent.get(a); } return a; };
@@ -213,7 +219,8 @@ export function planPages(blog) {
   // Archived articles keep their URL (no link shared on social media breaks), outside every list and index.
   for (const article of blog.archived) {
     if (!blog.has(article.lang)) throw new Error(`${article.file}: artigo arquivado num idioma sem artigo publicado`);
-    pages.push({ kind: 'article', lang: article.lang, article, path: articlePath(article), alternates: [], lastmod: article.updated, sitemap: false, archived: true });
+    const page = { lang: article.lang, article, path: articlePath(article), alternates: [], lastmod: article.updated, sitemap: false };
+    pages.push(article.target ? { ...page, kind: 'redirect' } : { ...page, kind: 'article', archived: true });
   }
   for (const p of pages) p.file = filename(p.path);
   return pages;

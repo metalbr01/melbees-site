@@ -333,14 +333,15 @@ function checkBlogPages(site) {
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length, `${file}: duplicate id`);
     // Index and category pages are navigation: no ad. Category pages are noindex,follow; an archived article is noindex.
-    // Every other article carries exactly one tag.
+    // A joined article only redirects: no ad, and the canonical is the destination. Every other article carries exactly one tag.
     const category = /^\/(?:(?:en|es|fr)\/)?blog\/(?:categoria|category|categorie)\//.test(urlPath);
     const list = category || /^\/(?:(?:en|es|fr)\/)?blog\/(?:(?:pagina|page)\/\d+\/)?$/.test(urlPath);
     assert.equal(/<meta name="robots" content="noindex,follow">/.test(html), category, `${file}: category robots`);
-    const ads = list || /<meta name="robots" content="noindex">/.test(html) ? 0 : 1;
+    const joined = /<meta http-equiv="refresh" content="0;url=([^"]+)">/.exec(html)?.[1];
+    const ads = list || joined || /<meta name="robots" content="noindex">/.test(html) ? 0 : 1;
     assert.equal(head(html).split(tag).length - 1, ads, `${file}: AdSense tag`);
     assert.equal(html.split('googlesyndication').length - 1, ads, file);
-    assert.ok(html.includes(`<link rel="canonical" href="${origin}${urlPath}">`), file);
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${joined || urlPath}">`), file);
     assert.doesNotMatch(html, bannedCopy, file);
     for (const t of /<main>([\s\S]*?)<\/main>/.exec(html)[1].match(/<[^>]+\slang="[^"]+"[^>]*>/g) || []) assert.equal(attrs(t).lang, htmlLang[lang], file);
     for (const t of html.match(/<(?:a|img|script|link|source)\b[^>]*>/g) || []) {
@@ -1029,6 +1030,24 @@ test('blog: an archived article keeps its page, noindex and without ads, and lea
   assert.match(pageOf(site, '/blog/categoria/news/'), /class="vazio"/);
   assert.deepEqual(hreflangs(pageOf(site, '/blog/ativo/')).sort(), [`pt-BR ${origin}/blog/ativo/`, `en ${origin}/en/blog/active/`, `x-default ${origin}/blog/ativo/`].sort());
   checkBlogPages(site);
+});
+
+test('blog: a joined article redirects to its destination, indexable signal, no ad, out of every list and sitemap (Marketing#111)', () => {
+  const joined = article({ title: 'Junto', state: 'arquivado' }).replace('estado: arquivado', 'estado: arquivado\ndestino: ativo');
+  const site = build({ 'pt/ativo': article({ title: 'Ativo' }), 'pt/junto': joined });
+  const html = pageOf(site, '/blog/junto/');
+  assert.match(head(html), /<meta http-equiv="refresh" content="0;url=\/blog\/ativo\/">/);
+  assert.ok(head(html).includes(`<link rel="canonical" href="${origin}/blog/ativo/">`));
+  assert.doesNotMatch(html, /noindex|googlesyndication/);
+  const others = blogFiles(site).filter(f => f !== 'blog/junto/index.html').map(f => site.read(f));
+  assert.doesNotMatch([...others, site.read('blog/feed.xml'), site.read('sitemap.xml'), site.read('index.html')].join('\n'), /\/blog\/junto\//);
+  checkBlogPages(site);
+  for (const [bad, message] of [[joined.replace('destino: ativo', 'destino: sumiu'), /destino "sumiu"/], [joined.replace('estado: arquivado', 'estado: publicado'), /só vale com estado: arquivado/]]) {
+    site.set('pt/junto', bad);
+    const r = site.generate();
+    assert.equal(r.ok, false);
+    assert.match(r.out, message);
+  }
 });
 
 // Marketing#111 (Leonardo, 21/12/2026): nada nasce arquivado. These are the 38 articles archived on that day. An entry

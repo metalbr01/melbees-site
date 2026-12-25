@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites, pageUpdated, storeUrls, daily } from './site.mjs';
 
 import { renderBoards } from './tabuleiros.mjs';
-import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, feedPath, homeBlog, jsonScript } from './blog.mjs';
+import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, articlePath, feedPath, homeBlog, jsonScript } from './blog.mjs';
 
 // No page is rendered with a placeholder Discord invite unless MELBEES_DISCORD_PENDENTE_OK says so.
 checkDiscordInvites();
@@ -48,7 +48,21 @@ function shell({ lang, title, description, canonical, alternates, robots = '', a
   const footer = partial('footer', { footerLabel: t.footer, links: links([...menuFor(lang), 'termos'], lang) + `<a href="${discordUrl('site')}" rel="noopener">Discord</a>` });
   return `<!doctype html>\n<html lang="${htmlLang[lang]}" data-idioma="${lang}">\n<head>\n${head}${refresh}\n</head>\n<body>\n${header}<main>\n${body}\n</main>\n${footer}${redirectScript}\n</body>\n</html>\n`;
 }
+// A joined article (Marketing#111): GitHub Pages has no 301, so an immediate refresh with the canonical on the destination
+// stands for it. Not noindex (that would drop the signal), no ad, and out of the sitemap.
+function renderJoined(page) {
+  const { target } = page.article;
+  const to = articlePath(target);
+  const title = escape(target.title);
+  return shell({
+    lang: page.lang, title: `${title} · Melbees`, description: escape(target.description), canonical: origin + to,
+    alternates: '', adsense: '', image: origin + '/assets/og.jpg', langHrefs: selector(blog, page),
+    refresh: `<meta http-equiv="refresh" content="0;url=${to}">`,
+    body: `<div class="wrap editorial"><h1>${title}</h1><p><a href="${to}">${title}</a></p></div>`,
+  });
+}
 function renderBlogPage(page) {
+  if (page.kind === 'redirect') return renderJoined(page);
   const parts = headParts(blog, page);
   // Category pages are navigation: noindex, but their links are followed. An archived article is noindex (Marketing#96).
   const robots = page.kind === 'category' ? 'noindex,follow' : page.archived ? 'noindex' : '';
