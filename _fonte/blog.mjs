@@ -194,14 +194,15 @@ export function planPages(blog) {
       alternates: i === 0 ? others.map(l => ({ lang: l, path: indexPath(l) })) : [], lastmod: latest(list), sitemap: i === 0,
     }));
     // Every fixed category has a page in a language that has a blog, so the filter buttons never lead to a 404.
-    // An empty one says so, is noindex, carries no ad and stays out of the sitemap and the hreflang set.
+    // Every category page is noindex,follow, carries no ad and stays out of the sitemap; an empty one also says so and
+    // stays out of the hreflang set.
     for (const id of blog.categoryIds) {
       const inCategory = blog.inCategory(lang, id);
       const otherLangs = others.filter(l => blog.inCategory(l, id).length);
-      if (!inCategory.length) { pages.push({ kind: 'category', lang, category: id, page: 1, pages: 1, items: [], empty: true, path: categoryPath(lang, id), alternates: [], lastmod: '', sitemap: false }); continue; }
+      if (!inCategory.length) { pages.push({ kind: 'category', lang, category: id, page: 1, pages: 1, items: [], empty: true, path: categoryPath(lang, id), alternates: [], sitemap: false }); continue; }
       chunk(inCategory, blog.pageSize).forEach((items, i, all) => pages.push({
         kind: 'category', lang, category: id, page: i + 1, pages: all.length, items, path: categoryPath(lang, id, i + 1),
-        alternates: i === 0 ? otherLangs.map(l => ({ lang: l, path: categoryPath(l, id) })) : [], lastmod: latest(inCategory), sitemap: i === 0,
+        alternates: i === 0 ? otherLangs.map(l => ({ lang: l, path: categoryPath(l, id) })) : [], sitemap: false,
       }));
     }
     for (const article of list) pages.push({
@@ -277,7 +278,7 @@ function card(a, t) {
 function filters(blog, lang, current, t) {
   const item = (href, label, icon, on) => `<a href="${href}"${on ? ' aria-current="page"' : ''}><span class="av">${icon}</span><span class="fl">${escape(label)}</span></a>`;
   const all = item(indexPath(lang), t.allCategories, hexIcon('#F4B82E'), current === 'all');
-  // A category without a published article keeps its (noindex) page, but its button only shows on that page itself.
+  // A category without a published article keeps its page, but its button only shows on that page itself.
   const rest = Object.entries(blogCategories).filter(([id]) => current === id || blog.inCategory(lang, id).length).map(([id, c]) => item(categoryPath(lang, id), c.name[lang], avatarImg(c.host), current === id));
   return `<nav class="filtros" aria-label="${t.categories}">${all}${rest.join('')}</nav>`;
 }
@@ -409,7 +410,7 @@ export function renderFeed(blog, lang) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${escape(`${labels[lang].blog} · Melbees`)}</title>\n<link>${url}</link>\n<description>${escape(t.intro)}</description>\n<language>${htmlLang[lang]}</language>\n<lastBuildDate>${rfc822(latest(blog.inLang[lang]))}</lastBuildDate>\n<atom:link href="${origin}${feedPath(lang)}" rel="self" type="application/rss+xml"/>\n${items.join('\n')}\n</channel>\n</rss>\n`;
 }
 
-/** Sitemap `<url>` lines of the blog: index and category first pages and articles, each with lastmod. */
+/** Sitemap `<url>` lines of the blog: index first pages and articles, each with lastmod. */
 export function sitemapEntries(pages) {
   return pages.filter(p => p.sitemap).map(p => {
     const alts = hreflangs(p).map(h => `<xhtml:link rel="alternate" hreflang="${h.hreflang}" href="${h.href}"/>`).join('');

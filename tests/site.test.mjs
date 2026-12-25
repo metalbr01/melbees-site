@@ -91,16 +91,17 @@ test('canonicals, four reciprocal alternates and x-default match the route map',
   }
 });
 
-test('indexable pages carry exactly one AdSense tag for the ads.txt publisher; noindex pages carry none', () => {
+test('content pages carry exactly one AdSense tag for the ads.txt publisher; noindex, contact, terms and privacy pages carry none', () => {
   const publisher = /google\.com,\s*(pub-\d+),\s*DIRECT/.exec(read('ads.txt'))[1];
   const tag = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisher}" crossorigin="anonymous"></script>`;
   for (const item of generated) {
     const html = read(item.file);
     const head = /<head>([\s\S]*?)<\/head>/.exec(html)[1];
     const noindex = Boolean(item.redirect) || item.page.id === '404';
-    assert.equal(head.split(tag).length - 1, noindex ? 0 : 1, item.file);
+    const ads = noindex || ['contato', 'privacidade', 'termos'].includes(item.page.id) ? 0 : 1;
+    assert.equal(head.split(tag).length - 1, ads, item.file);
     assert.equal(head.split('<script src="/assets/analytics.js" defer></script>').length - 1, 1, item.file);
-    assert.equal(html.split('googlesyndication').length - 1, noindex ? 0 : 1, item.file);
+    assert.equal(html.split('googlesyndication').length - 1, ads, item.file);
   }
 });
 
@@ -331,8 +332,12 @@ function checkBlogPages(site) {
     assert.deepEqual(stack, [], file);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     assert.equal(new Set(ids).size, ids.length, `${file}: duplicate id`);
-    // An empty category page is noindex and carries no ad (thin content); every other page carries exactly one tag.
-    const ads = /<meta name="robots" content="noindex">/.test(html) ? 0 : 1;
+    // Index and category pages are navigation: no ad. Category pages are noindex,follow; an archived article is noindex.
+    // Every other article carries exactly one tag.
+    const category = /^\/(?:(?:en|es|fr)\/)?blog\/(?:categoria|category|categorie)\//.test(urlPath);
+    const list = category || /^\/(?:(?:en|es|fr)\/)?blog\/(?:(?:pagina|page)\/\d+\/)?$/.test(urlPath);
+    assert.equal(/<meta name="robots" content="noindex,follow">/.test(html), category, `${file}: category robots`);
+    const ads = list || /<meta name="robots" content="noindex">/.test(html) ? 0 : 1;
     assert.equal(head(html).split(tag).length - 1, ads, `${file}: AdSense tag`);
     assert.equal(html.split('googlesyndication').length - 1, ads, file);
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${urlPath}">`), file);
@@ -452,7 +457,7 @@ test('blog: the index paginates at 10 and recomputes as articles come and go', (
   checkBlogPages(site);
 });
 
-test('blog: every fixed category has a page in a language with a blog; the empty ones say so, are noindex and stay out of the sitemap', () => {
+test('blog: every fixed category has a page in a language with a blog; every one is noindex,follow, carries no ad and stays out of the sitemap; the empty ones say so', () => {
   const site = rich();
   const ids = Object.keys(blogCategories);
   assert.deepEqual(ids, ['ciencia', 'educacao', 'cultura', 'puzzle', 'speedrun', 'jogos', 'musical', 'news']);
@@ -467,14 +472,19 @@ test('blog: every fixed category has a page in a language with a blog; the empty
   const empty = pageOf(site, '/blog/categoria/ciencia/');
   assert.deepEqual(cards(empty), []);
   assert.match(empty, /<p class="vazio">Ainda não há artigos nesta seção\.<\/p>/);
-  assert.match(head(empty), /<meta name="robots" content="noindex">/);
+  assert.match(head(empty), /<meta name="robots" content="noindex,follow">/);
   assert.deepEqual(hreflangs(empty), []);
   assert.doesNotMatch(empty, /class="pager"/);
   assert.match(pageOf(site, '/en/blog/category/science/'), /There are no articles in this section yet\./);
   const sitemap = site.read('sitemap.xml');
-  assert.doesNotMatch(sitemap, /categoria\/(?:ciencia|educacao|cultura|musical)\/|category\/(?:science|education|culture|music|games)\//);
-  assert.ok(sitemap.includes(`<loc>${origin}/blog/categoria/jogos/</loc>`) && sitemap.includes(`<loc>${origin}/blog/categoria/news/</loc>`));
-  assert.ok(sitemap.includes(`<loc>${origin}/en/blog/category/puzzle/</loc>`));
+  assert.doesNotMatch(sitemap, /\/blog\/(?:categoria|category)\//);
+  for (const urlPath of ['/blog/categoria/jogos/', '/blog/categoria/news/', '/blog/categoria/news/pagina/2/', '/en/blog/category/puzzle/']) {
+    const html = pageOf(site, urlPath);
+    assert.match(head(html), /<meta name="robots" content="noindex,follow">/, urlPath);
+    assert.doesNotMatch(html, /googlesyndication/, urlPath);
+  }
+  for (const urlPath of ['/blog/', '/blog/pagina/2/', '/en/blog/']) assert.doesNotMatch(pageOf(site, urlPath), /googlesyndication|noindex/, urlPath);
+  assert.match(pageOf(site, '/blog/post-01/'), /googlesyndication/);
   // The filter buttons exist on index and category pages, link only to the categories with a published article (an empty
   // one shows only on its own page, Marketing#96) and mark the current one.
   const nav = /<nav class="filtros"[^>]*>([\s\S]*?)<\/nav>/.exec(pageOf(site, '/blog/'))[1];
@@ -501,7 +511,7 @@ test('blog: every empty category page is noindex, carries no AdSense, and is out
   const allHreflangs = blogFiles(site).flatMap(f => hreflangs(site.read(f)));
   for (const urlPath of empties) {
     const html = pageOf(site, urlPath);
-    assert.match(head(html), /<meta name="robots" content="noindex">/, urlPath);
+    assert.match(head(html), /<meta name="robots" content="noindex,follow">/, urlPath);
     assert.equal(html.split('googlesyndication').length - 1, 0, `${urlPath}: no AdSense`);
     assert.deepEqual(hreflangs(html), [], `${urlPath}: no hreflang of its own`);
     assert.ok(!sitemap.includes(`${origin}${urlPath}"`) && !sitemap.includes(`${origin}${urlPath}<`), `${urlPath}: out of the sitemap, as a loc and as an alternate`);
@@ -595,7 +605,7 @@ test('blog: a post in several categories shows one badge each, appears in each f
 test('blog: a category that loses its last article stays as an empty noindex page; the last article of a language removes them all', () => {
   const site = build({ 'pt/a': article({ title: 'A', categories: 'ciencia' }), 'pt/b': article({ title: 'B', categories: 'jogos' }) });
   assert.deepEqual(cards(pageOf(site, '/blog/categoria/ciencia/')), ['/blog/a/']);
-  assert.ok(site.read('sitemap.xml').includes('/blog/categoria/ciencia/'));
+  assert.doesNotMatch(site.read('sitemap.xml'), /categoria\/ciencia\//);
   site.set('pt/a', article({ title: 'A', categories: 'ciencia', state: 'rascunho' }));
   assert.ok(site.generate().ok);
   const html = pageOf(site, '/blog/categoria/ciencia/');
@@ -794,7 +804,7 @@ test('blog: sitemap and RSS are well-formed and list exactly the published pages
   const locs = entries.map(e => /<loc>(.*?)<\/loc>/.exec(e)[1]);
   assert.equal(new Set(locs).size, locs.length);
   const blogLocs = locs.filter(l => /\/blog\//.test(l)).map(l => l.slice(origin.length)).sort();
-  const expected = ['/blog/', '/blog/categoria/news/', '/blog/categoria/jogos/', ...Array.from({ length: 12 }, (_, i) => `/blog/post-${pad(i + 1)}/`), '/en/blog/', '/en/blog/category/news/', '/en/blog/category/puzzle/', '/en/blog/post-one/', '/en/blog/post-two/'].sort();
+  const expected = ['/blog/', ...Array.from({ length: 12 }, (_, i) => `/blog/post-${pad(i + 1)}/`), '/en/blog/', '/en/blog/post-one/', '/en/blog/post-two/'].sort();
   assert.deepEqual(blogLocs, expected);
   assert.equal(locs.length - blogLocs.length, 52, 'the 52 page entries (13 pages with the Minesweeper tool, 4 languages) are unchanged');
   for (const e of entries.filter(e => /\/blog\//.test(e))) assert.match(e, /<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
@@ -858,6 +868,14 @@ test('blog: the article page has breadcrumbs, author, both dates, category links
   assert.match(head(odd), /<title>Tom &amp; Jerry &lt;b&gt;&quot;q&quot;&lt;\/b&gt; &lt;\/script&gt; · Melbees<\/title>/);
   assert.equal((odd.match(/<\/script>/g) || []).length, (odd.match(/<script\b/g) || []).length, 'no stray </script>');
   checkBlogPages(site);
+});
+
+test('blog: the list subtitle and the video box do not present the blog as a copy of social posts', () => {
+  const site = rich();
+  assert.ok(pageOf(site, '/blog/').includes('<p class="lede">Jogos de palavras e de lógica, ciência das abelhas, estudo, música e cultura, explicados com exemplos.</p>'));
+  assert.ok(pageOf(site, '/en/blog/').includes('<p class="lede">Word and logic games, the science of bees, study, music and culture, explained with examples.</p>'));
+  assert.ok(pageOf(site, '/blog/post-03/').includes('<p class="vt-title">Assista ao vídeo</p><p>O vídeo só carrega quando você toca no play.</p>'));
+  for (const lang of languages) for (const key of ['intro', 'shortTitle', 'shortText']) assert.doesNotMatch(blogText[lang][key], /redes|réseaux|social|\bpost/i, `${lang} ${key}`);
 });
 
 test('blog: the video facade ships no iframe and no YouTube script; the click loads the nocookie player', () => {

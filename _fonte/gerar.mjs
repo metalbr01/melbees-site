@@ -33,8 +33,10 @@ const textOnly = s => s.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 function links(ids, lang) {
   return ids.map(id => `<a class="keep-src" href="${id === 'blog' ? indexPath(lang) : id === 'speedrun-hub' ? categoryPath(lang, 'speedrun') : byId[id].paths[lang]}">${id === 'speedrun-hub' ? labels[lang].speedrun : labels[lang][id]}</a>`).join('');
 }
-// The same tag for every visitor and robot; error and alias pages carry no ad code.
-const adsenseTag = noindex => noindex ? '' : `
+// The same tag for every visitor and robot, only where there is publisher content: home pages, articles, guides, game
+// pages and tools. Error and alias pages, blog lists, contact, terms and privacy carry no ad code (Marketing#41).
+const noAdPages = new Set(['contato', 'privacidade', 'termos']);
+const adsenseTag = off => off ? '' : `
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}" crossorigin="anonymous"></script>`;
 function shell({ lang, title, description, canonical, alternates, robots = '', adsense, image, styles = '', extra = '', ogtype = 'website', body, langHrefs, refresh = '', redirectScript = '' }) {
   const t = labels[lang];
@@ -48,11 +50,13 @@ function shell({ lang, title, description, canonical, alternates, robots = '', a
 }
 function renderBlogPage(page) {
   const parts = headParts(blog, page);
+  // Category pages are navigation: noindex, but their links are followed. An archived article is noindex (Marketing#96).
+  const robots = page.kind === 'category' ? 'noindex,follow' : page.archived ? 'noindex' : '';
   return shell({
     lang: page.lang, title: escape(parts.title), description: escape(parts.description), canonical: origin + page.path,
     alternates: hreflangs(page).map(h => `<link rel="alternate" hreflang="${h.hreflang}" href="${h.href}">`).join('\n'),
-    // An empty category and an archived article are noindex and carry no ad (Marketing#96).
-    adsense: adsenseTag(Boolean(page.empty || page.archived)), robots: page.empty || page.archived ? '<meta name="robots" content="noindex">' : '', image: parts.image || origin + '/assets/og.jpg', extra: parts.extra, ogtype: parts.ogtype,
+    // Only an article that is still listed carries the ad.
+    adsense: adsenseTag(page.kind !== 'article' || Boolean(page.archived)), robots: robots && `<meta name="robots" content="${robots}">`, image: parts.image || origin + '/assets/og.jpg', extra: parts.extra, ogtype: parts.ogtype,
     body: renderBody(blog, page), langHrefs: selector(blog, page),
   });
 }
@@ -109,7 +113,7 @@ function render(page, lang, redirect) {
   const head = {
     title: escape(title), description, canonical: origin + urlPath, alternates,
     robots: noindex ? '<meta name="robots" content="noindex">' : '',
-    adsense: adsenseTag(noindex),
+    adsense: adsenseTag(noindex || noAdPages.has(page.id)),
     image: origin + (page.id === 'professores' ? '/secret-of-bees/professores/og.jpg' : '/assets/og.jpg'),
     styles: metadata[`${page.id}/${lang}`]?.styles ? `<style>${metadata[`${page.id}/${lang}`].styles}</style>` : '',
     extra: (homeStrip ? '\n<link rel="stylesheet" href="/assets/blog.css">\n<script src="/assets/blog.js" defer></script>' : '') + (page.assets ? `\n<link rel="stylesheet" href="${page.assets.css}">\n<script src="${page.assets.js}" defer></script>` : '') + (noindex ? '' : '\n' + jsonScript(structuredData(page, lang, { title, description: plain(description) }))),
