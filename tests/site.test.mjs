@@ -870,12 +870,13 @@ test('blog: the article page has breadcrumbs, author, both dates, category links
   checkBlogPages(site);
 });
 
-test('blog: the list subtitle and the video box do not present the blog as a copy of social posts', () => {
+test('blog: the list subtitle, the video box and the gallery heading do not present the blog as a copy of social posts', () => {
   const site = rich();
   assert.ok(pageOf(site, '/blog/').includes('<p class="lede">Jogos de palavras e de lógica, ciência das abelhas, estudo, música e cultura, explicados com exemplos.</p>'));
   assert.ok(pageOf(site, '/en/blog/').includes('<p class="lede">Word and logic games, the science of bees, study, music and culture, explained with examples.</p>'));
   assert.ok(pageOf(site, '/blog/post-03/').includes('<p class="vt-title">Assista ao vídeo</p><p>O vídeo só carrega quando você toca no play.</p>'));
-  for (const lang of languages) for (const key of ['intro', 'shortTitle', 'shortText']) assert.doesNotMatch(blogText[lang][key], /redes|réseaux|social|\bpost/i, `${lang} ${key}`);
+  assert.deepEqual(languages.map(lang => blogText[lang].gallery), ['Imagens', 'Images', 'Imágenes', 'Images']);
+  for (const lang of languages) for (const key of ['intro', 'shortTitle', 'shortText', 'gallery']) assert.doesNotMatch(blogText[lang][key], /redes|réseaux|social|\bpost/i, `${lang} ${key}`);
 });
 
 test('blog: the video facade ships no iframe and no YouTube script; the click loads the nocookie player', () => {
