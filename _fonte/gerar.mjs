@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites, pageUpdated, storeUrls, daily } from './site.mjs';
+import { origin, pages, byId, languages, htmlLang, labels, redirects, filename, escape, discordUrl, checkDiscordInvites, pageUpdated, storeUrls, daily, bannedCopy } from './site.mjs';
 
 import { renderBoards } from './tabuleiros.mjs';
 import { loadBlog, planPages, hreflangs, selector, renderBody, headParts, renderFeed, sitemapEntries, blogBase, indexPath, categoryPath, articlePath, feedPath, homeBlog, jsonScript } from './blog.mjs';
@@ -38,14 +38,14 @@ function links(ids, lang) {
 const noAdPages = new Set(['contato', 'privacidade', 'termos']);
 const adsenseTag = off => off ? '' : `
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}" crossorigin="anonymous"></script>`;
-function shell({ lang, title, description, canonical, alternates, robots = '', adsense, image, styles = '', extra = '', ogtype = 'website', body, langHrefs, refresh = '', redirectScript = '' }) {
+function shell({ lang, title, description, canonical, alternates, robots = '', adsense, image, styles = '', extra = '', ogtype = 'website', body, langHrefs, footerYear = '2026', refresh = '', redirectScript = '' }) {
   const t = labels[lang];
   // Indexable pages ask for large image previews (Google Discover and image results); noindex pages keep their own tag.
   const head = partial('head', { title, description, canonical, alternates, robots: robots || '<meta name="robots" content="max-image-preview:large">', adsense, image, styles, extra, ogtype });
   const menu = partial('menu', { links: links(headerFor(lang), lang) });
-  const languageLinks = languages.map(l => `<a data-idioma="${l}" lang="${htmlLang[l]}" hreflang="${htmlLang[l]}" href="${langHrefs[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('');
+  const languageLinks = Object.keys(langHrefs).map(l => `<a data-idioma="${l}" lang="${htmlLang[l]}" hreflang="${htmlLang[l]}" href="${langHrefs[l]}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('');
   const header = partial('header', { home: byId.home.paths[lang], menu, languageLabel: t.language, languages: languageLinks, close: t.close });
-  const footer = partial('footer', { footerLabel: t.footer, links: links([...menuFor(lang), 'termos'], lang) + `<a href="${discordUrl('site')}" rel="noopener">Discord</a>` });
+  const footer = partial('footer', { year: footerYear && `${footerYear} `, footerLabel: t.footer, links: links([...menuFor(lang), 'termos'], lang) + `<a href="${discordUrl('site')}" rel="noopener">Discord</a>` });
   return `<!doctype html>\n<html lang="${htmlLang[lang]}" data-idioma="${lang}">\n<head>\n${head}${refresh}\n</head>\n<body>\n${header}<main>\n${body}\n</main>\n${footer}${redirectScript}\n</body>\n</html>\n`;
 }
 // A joined article (Marketing#111): GitHub Pages has no 301, so an immediate refresh with the canonical on the destination
@@ -97,7 +97,7 @@ function structuredData(page, lang, { title, description }) {
 function render(page, lang, redirect) {
   const t = labels[lang];
   const urlPath = redirect?.path || page.paths[lang];
-  const noindex = Boolean(redirect) || page.id === '404';
+  const noindex = Boolean(redirect || page.noindex);
   let body = read(`_fonte/conteudo/${lang}/${page.id}.html`).trim();
   const draft = body === 'RASCUNHO: texto a caminho';
   const meta = metadata[`${page.id}/${lang}`] || {};
@@ -121,29 +121,32 @@ function render(page, lang, redirect) {
     body += `<div class="wrap legal-link"><p><a href="https://metalbr01.github.io/melbees-legal/secret-of-bees/${legalPage}.${legalLang}.html">${page.id === 'privacidade' ? t.legal : t.conditions}</a></p></div>`;
   }
   if (redirect) body = `<div class="wrap editorial"><h1>${t[page.id]}</h1><p><a id="redirect-target" href="${page.paths[lang]}${escape(redirect.fallback)}">${t[page.id]}</a></p></div>`;
-  const alternates = [...languages.map(l => `<link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}">`), `<link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}">`].join('\n');
+  const alternates = [...Object.keys(page.paths).map(l => `<link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}">`), `<link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}">`].join('\n');
   const lede = /<p class="lede">([\s\S]*?)<\/p>/.exec(body)?.[1];
   const description = meta.description ? escape(meta.description) : lede ? textOnly(lede).replaceAll('"', '&quot;') : escape(title);
+  if (page.id === 'tapit' && bannedCopy.test(`${title}\n${description}\n${body}`)) throw new Error(`tapit/${lang}: texto proibido; veja o README`);
+  const assets = (page.assets?.css ? `\n<link rel="stylesheet" href="${page.assets.css}">` : '') + (page.assets?.js ? `\n<script src="${page.assets.js}" defer></script>` : '');
   const head = {
     title: escape(title), description, canonical: origin + urlPath, alternates,
     robots: noindex ? '<meta name="robots" content="noindex">' : '',
     adsense: adsenseTag(noindex || noAdPages.has(page.id)),
-    image: origin + (page.id === 'professores' ? '/secret-of-bees/professores/og.jpg' : '/assets/og.jpg'),
+    image: origin + (page.image || '/assets/og.jpg'),
     styles: metadata[`${page.id}/${lang}`]?.styles ? `<style>${metadata[`${page.id}/${lang}`].styles}</style>` : '',
-    extra: (homeStrip ? '\n<link rel="stylesheet" href="/assets/blog.css">\n<script src="/assets/blog.js" defer></script>' : '') + (page.assets ? `\n<link rel="stylesheet" href="${page.assets.css}">\n<script src="${page.assets.js}" defer></script>` : '') + (noindex ? '' : '\n' + jsonScript(structuredData(page, lang, { title, description: plain(description) }))),
+    extra: (homeStrip ? '\n<link rel="stylesheet" href="/assets/blog.css">\n<script src="/assets/blog.js" defer></script>' : '') + assets + (noindex ? '' : '\n' + jsonScript(structuredData(page, lang, { title, description: plain(description) }))),
   };
   // These redirects are aliases only. Language preferences never trigger navigation.
   const redirectScript = redirect ? `<script>(function(){var a=document.getElementById("redirect-target");a.href=${JSON.stringify(page.paths[lang])}+(location.search||${JSON.stringify(redirect.fallback)})+location.hash;location.replace(a.href)})();</script>` : '';
   const refresh = redirect ? `<meta http-equiv="refresh" content="0;url=${page.paths[lang]}${escape(redirect.fallback)}">` : '';
-  return shell({ lang, ...head, body, langHrefs: page.paths, refresh, redirectScript });
+  return shell({ lang, ...head, body, langHrefs: page.paths, footerYear: page.footerYear, refresh, redirectScript });
 }
 const outputs = new Map();
-for (const page of pages) for (const lang of languages) outputs.set(filename(page.paths[lang]), render(page, lang));
+for (const page of pages) for (const lang of Object.keys(page.paths)) outputs.set(filename(page.paths[lang]), render(page, lang));
 for (const redirect of redirects) outputs.set(filename(redirect.path), render(byId[redirect.id], 'pt', redirect));
+const fixedCount = outputs.size;
 for (const page of blogPages) outputs.set(page.file, renderBlogPage(page));
 for (const lang of blog.langs) outputs.set(filename(feedPath(lang)), renderFeed(blog, lang));
-const sitemap = pages.filter(p => p.id !== '404').flatMap(page => languages.map(lang => {
-  const alts = [...languages.map(l => `<xhtml:link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}"/>`].join('');
+const sitemap = pages.filter(page => !page.noindex).flatMap(page => Object.keys(page.paths).map(lang => {
+  const alts = [...Object.keys(page.paths).map(l => `<xhtml:link rel="alternate" hreflang="${htmlLang[l]}" href="${origin}${page.paths[l]}"/>`), `<xhtml:link rel="alternate" hreflang="x-default" href="${origin}${page.paths.pt}"/>`].join('');
   return `  <url><loc>${origin}${page.paths[lang]}</loc><lastmod>${pageUpdated[page.id]}</lastmod>${alts}</url>`;
 }));
 outputs.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...sitemap, ...sitemapEntries(blogPages)].join('\n')}\n</urlset>\n`);
@@ -180,5 +183,5 @@ for (const lang of languages) {
 }
 for (const [file, text] of outputs) write(file, text);
 const blogCount = blogPages.length;
-console.log(`Generated ${pages.length * languages.length + redirects.length} HTML pages and sitemap.${blogCount ? ` Blog: ${blogCount} pages in ${blog.langs.join(', ')}, ${blog.langs.length} feeds.` : ''}`);
+console.log(`Generated ${fixedCount} HTML pages and sitemap.${blogCount ? ` Blog: ${blogCount} pages in ${blog.langs.join(', ')}, ${blog.langs.length} feeds.` : ''}`);
 

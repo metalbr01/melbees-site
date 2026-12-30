@@ -10,7 +10,7 @@ process.env.MELBEES_DISCORD_PENDENTE_OK ??= '1';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 export const generated = [
-  ...pages.flatMap(page => languages.map(lang => ({ page, lang, path: page.paths[lang], file: filename(page.paths[lang]) }))),
+  ...pages.flatMap(page => Object.keys(page.paths).map(lang => ({ page, lang, path: page.paths[lang], file: filename(page.paths[lang]) }))),
   ...redirects.map(redirect => ({ page: pages.find(p => p.id === redirect.id), lang: 'pt', path: redirect.path, file: filename(redirect.path), redirect })),
 ];
 // Blog pages that the committed sources publish. Zero while every article is a draft.

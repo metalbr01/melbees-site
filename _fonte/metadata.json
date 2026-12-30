@@ -1,4 +1,14 @@
 {
+  "tapit/pt": {
+    "title": "Melbees: Tap it!",
+    "seoTitle": "Melbees: Tap it! | Teste fechado em 3 passos",
+    "description": "Entre no teste fechado de Melbees: Tap it! em 3 passos no Android ou pelo TestFlight no iPhone ou iPad. Jogue com a família e os amigos."
+  },
+  "tapit/en": {
+    "title": "Melbees: Tap it!",
+    "seoTitle": "Melbees: Tap it! | Join the closed test in 3 steps",
+    "description": "Join the Melbees: Tap it! closed test in 3 steps on Android or through TestFlight on iPhone or iPad. Play with family and friends."
+  },
   "home/pt": {
     "title": "Melbees",
     "styles": "",

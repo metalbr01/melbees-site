@@ -32,7 +32,7 @@ try {
     const response = await fetch(base + feed.path); requests++;
     assert.equal(response.status, 200, feed.path); assert.match(response.headers.get('content-type'), /xml/); assert.equal(await response.text(), read(feed.file));
   }
-  for (const alias of ['/about', '/contact', '/privacy', '/terms', '/professores', '/speedrun']) {
+  for (const alias of ['/about', '/contact', '/privacy', '/terms', '/professores', '/speedrun', '/tapit', '/en/tapit']) {
     const response = await fetch(base + alias + '?s=test&cid=campaign', { redirect: 'manual' }); requests++;
     assert.equal(response.status, 301); assert.equal(response.headers.get('location'), alias + '/?s=test&cid=campaign');
   }

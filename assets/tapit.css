@@ -1,0 +1,24 @@
+.editorial{max-width:38rem;padding-block:24px 40px;line-height:1.45;color:var(--ink2)}
+.editorial h1{width:fit-content;margin-inline:auto;text-align:center;font-size:clamp(2rem,9vw,3rem);background:linear-gradient(transparent 70%,var(--honey-soft) 70% 92%,transparent 92%)}
+.editorial h2{margin:0;font-size:1.65rem}
+.editorial p{margin-top:8px}
+.editorial strong{color:var(--ink)}
+.invite{text-align:center;text-wrap:pretty}
+.android{margin-top:20px;padding:clamp(14px,4vw,24px);box-shadow:0 4px 0 var(--border)}
+.editorial .join{display:grid;gap:12px;list-style:none;margin:16px 0 0}
+.join li{margin:0}
+.join .btn{width:100%;min-height:48px;justify-content:center;padding:10px;border-radius:14px;line-height:1.3;overflow-wrap:anywhere}
+.android .btn{display:grid;grid-template-columns:auto 1fr auto;gap:12px;min-height:60px;background:var(--ink);border-color:var(--ink);color:var(--bg);font-size:1.1rem}
+.android .btn::after{content:"";width:8px;height:8px;margin-right:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.android .opt-in{background:var(--honey);border-color:var(--honey);color:#2E1F0A}
+.number{display:grid;place-items:center;width:34px;height:34px;border:2px solid currentColor;border-radius:50%;font-family:var(--font-display);font-size:1.25rem}
+.opt-in small{display:block;font-weight:500;margin-top:2px}
+.editorial .help{margin-top:16px;font-size:.94rem;color:var(--ink3)}
+.editorial .stay{margin-top:16px;border-top:1px solid var(--border);padding-top:16px}
+.ios{border:none;padding:28px 4px 0}
+.ios h2{font-size:1.4rem}
+.ios .btn:hover{background:var(--surface2)}
+@media(min-width:34rem){
+  .editorial{padding-top:40px}
+  .ios .join{grid-template-columns:1fr 1fr}
+}

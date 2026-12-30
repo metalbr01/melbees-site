@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 import { generated as sitePages, blogGenerated } from './helpers.mjs';
-import { byId, languages, filename } from '../_fonte/site.mjs';
+import { byId, languages, htmlLang, origin, filename } from '../_fonte/site.mjs';
 
 const ROOT = new URL("../", import.meta.url);
 const SCRIPT = readFileSync(new URL("assets/play.js", ROOT), "utf8");
@@ -184,6 +184,46 @@ function runNavigation(page, search, extraHtml = '') {
   for (const fn of ready) fn();
   return els;
 }
+
+test('Melbees: Tap it! keeps all five destinations verbatim and counts clicks by channel without cookies', () => {
+  const expected = [
+    ['android_grupo', 'https://groups.google.com/g/melbees-closed-test'],
+    ['android_testador', 'https://play.google.com/apps/testing/com.melbees.tap_it'],
+    ['android_instalar', 'https://play.google.com/store/apps/details?id=com.melbees.tap_it'],
+    ['ios_testflight', 'https://apps.apple.com/app/testflight/id899247664'],
+    ['ios_convite', 'https://testflight.apple.com/join/amMuyBf5'],
+  ];
+  const analytics = readFileSync(new URL('assets/analytics.js', ROOT), 'utf8');
+  const cases = [['?utm_source=Kwai&extra=discard', 'kwai'], ['?utm_source=tiktok', 'tiktok'], ['', 'direto'], ['?utm_source=person%40example.org', 'outro']];
+  for (const [lang, path] of Object.entries(byId.tapit.paths)) for (const [search, canal] of cases) {
+    const steps = runNavigation(filename(path), search).filter(link => link.attrs['data-tapit-step']);
+    assert.deepEqual(steps.map(link => [link.attrs['data-tapit-step'], link.href]), expected);
+    const clicks = [];
+    for (const link of steps) {
+      link.dataset = { tapitStep: link.attrs['data-tapit-step'] };
+      link.addEventListener = (type, handler) => { assert.equal(type, 'click'); clicks.push(handler); };
+    }
+    const window = {};
+    const document = {
+      documentElement: { lang: htmlLang[lang] },
+      querySelector: selector => selector === 'link[rel="canonical"]' ? { href: origin + path } : null,
+      querySelectorAll: selector => selector === 'a[data-tapit-step]' ? steps : [],
+      createElement: () => ({}), head: { append() {} },
+    };
+    vm.runInNewContext(analytics, { window, document, location: new URL(origin + path + search), URLSearchParams });
+    const [consent, , config] = window.dataLayer;
+    assert.equal(consent[0], 'consent');
+    assert.equal(consent[1], 'default');
+    assert.deepEqual({ ...consent[2] }, { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    assert.equal(config[0], 'config');
+    assert.equal(config[2].page_location, origin + path + (search ? `?utm_source=${canal}` : ''));
+    assert.equal(config[2].page_referrer, '');
+    assert.equal(window.dataLayer.length, 3);
+    for (const click of clicks) click();
+    const events = Array.from(window.dataLayer.slice(3), command => [command[0], command[1], { ...command[2] }]);
+    assert.deepEqual(events, expected.map(([step]) => ['event', `tapit_${step}`, { canal, idioma: htmlLang[lang] }]));
+  }
+});
 
 test('all generated pages preserve complete queries on internal navigation, including cid alone', () => {
   for (const page of generated) for (const query of ['?cid=instagram_bio', '?s=instagram&utm_medium=social&utm_campaign=bio&utm_content=card&cid=campaign&custom=%C3%A9']) {

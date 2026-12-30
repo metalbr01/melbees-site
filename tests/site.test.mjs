@@ -76,18 +76,21 @@ test('generated documents retain balanced HTML and SVG elements', () => {
   }
 });
 
-test('canonicals, four reciprocal alternates and x-default match the route map', () => {
+const expectsNoindex = item => Boolean(item.redirect) || ['404', 'tapit'].includes(item.page.id);
+
+test('canonicals, reciprocal alternates and x-default match the available languages', () => {
   for (const item of generated) {
+    const locales = item.page.id === 'tapit' ? ['pt', 'en'] : languages;
     const html = read(item.file);
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${item.path}">`), item.file);
     const alternates = (html.match(/<link\b[^>]*>/g) || []).map(attrs).filter(a => a.rel === 'alternate' && a.hreflang);
-    assert.equal(alternates.length, 5, item.file);
-    for (const lang of languages) assert.equal(alternates.find(a => a.hreflang === htmlLang[lang])?.href, origin + item.page.paths[lang], item.file);
+    assert.equal(alternates.length, locales.length + 1, item.file);
+    for (const lang of locales) assert.equal(alternates.find(a => a.hreflang === htmlLang[lang])?.href, origin + item.page.paths[lang], item.file);
     assert.equal(alternates.find(a => a.hreflang === 'x-default')?.href, origin + item.page.paths.pt, item.file);
     const selector = (html.match(/<a\b[^>]*data-idioma="[^"]+"[^>]*>/g) || []).map(attrs);
-    assert.equal(selector.length, 4);
-    for (const lang of languages) assert.equal(selector.find(a => a['data-idioma'] === lang)?.href, item.page.paths[lang], item.file);
-    assert.equal(/name="robots" content="noindex"/.test(html), Boolean(item.redirect) || item.page.id === '404');
+    assert.equal(selector.length, locales.length);
+    for (const lang of locales) assert.equal(selector.find(a => a['data-idioma'] === lang)?.href, item.page.paths[lang], item.file);
+    assert.equal(/name="robots" content="noindex"/.test(html), expectsNoindex(item));
   }
 });
 
@@ -97,7 +100,7 @@ test('content pages carry exactly one AdSense tag for the ads.txt publisher; noi
   for (const item of generated) {
     const html = read(item.file);
     const head = /<head>([\s\S]*?)<\/head>/.exec(html)[1];
-    const noindex = Boolean(item.redirect) || item.page.id === '404';
+    const noindex = expectsNoindex(item);
     const ads = noindex || ['contato', 'privacidade', 'termos'].includes(item.page.id) ? 0 : 1;
     assert.equal(head.split(tag).length - 1, ads, item.file);
     assert.equal(head.split('<script src="/assets/analytics.js" defer></script>').length - 1, 1, item.file);
@@ -112,8 +115,29 @@ test('prohibited copy is absent from generated HTML', () => {
   for (const f of blogGenerated.feeds) assert.doesNotMatch(read(f.file), bannedCopy, f.file);
 });
 
+test('Melbees: Tap it! has just two unlisted invitation pages, with Android first', () => {
+  assert.deepEqual(byId.tapit.paths, { pt: '/tapit/', en: '/en/tapit/' });
+  assert.doesNotMatch(read('sitemap.xml'), /\/tapit\//);
+  for (const item of [...generated, ...blogGenerated.pages, ...blogGenerated.feeds]) {
+    const html = read(item.file);
+    if (item.page?.id !== 'tapit') {
+      assert.doesNotMatch(html, /\/tapit(?:\/|[?"#])|\/assets\/tapit\.css/, item.file);
+      continue;
+    }
+    assert.match(html, /<h1>Melbees: Tap it!<\/h1>/);
+    assert.match(html, /<h2>Android[^<]+<\/h2>[\s\S]*<h2>iPhone/);
+    assert.match(html, item.lang === 'pt' ? /teste fechado[\s\S]*mesma conta Google[\s\S]*Tornar-se um testador[\s\S]*confirmação no Google Play que conta/ : /closed test[\s\S]*same Google account[\s\S]*Become a tester[\s\S]*Confirm on Google Play. That’s what counts/);
+    assert.doesNotMatch(html, bannedCopy);
+    assert.doesNotMatch(html, /\bspot\b|lançamento|\blaunch\w*\b|\b20\d\d\b|<img\b|<video\b/i);
+    assert.doesNotMatch(html.match(/<nav class="nav"[^>]*>.*?<\/nav>|<footer>.*?<\/footer>/g).join(''), /\/tapit\//);
+  }
+  const run = languageRun({ page: byId.tapit, search: '?utm_source=kwai' });
+  assert.equal(run.elements['language-suggestion-link'].a.href, '/en/tapit/?utm_source=kwai#como-jogar');
+  assert.equal(languageRun({ page: byId.tapit, browser: ['fr'] }).elements['language-suggestion'].hidden, true);
+});
+
 test('every source fragment is rendered, and remaining draft markers stay literal', () => {
-  for (const page of pages) for (const lang of languages) {
+  for (const page of pages) for (const lang of Object.keys(page.paths)) {
     const source = read(`_fonte/conteudo/${lang}/${page.id}.html`).replace(/<!--BLOG-->([\s\S]*?)<!--\/BLOG-->/g, (_, inner) => ['pt', 'en'].includes(lang) ? inner : '');
     for (const part of source.trim().split(/<!--FAVO:\d-->/)) assert.ok(read(filename(page.paths[lang])).replace(/<section class="blog home-blog"[\s\S]*?<\/section>/, '').includes(part.trim()), `${page.id}/${lang}: source fragment`);
     if (source.startsWith('RASCUNHO:')) assert.equal(source, 'RASCUNHO: texto a caminho\n');
@@ -192,7 +216,7 @@ test('sitemap enumerates exactly the indexable URLs with all language alternates
   const xml = read('sitemap.xml');
   assert.ok(xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
-  const expected = generated.filter(p => !p.redirect && p.page.id !== '404');
+  const expected = generated.filter(item => !expectsNoindex(item));
   const blogEntries = blogGenerated.pages.filter(p => p.sitemap).map(p => origin + p.path);
   assert.deepEqual(entries.map(s => /<loc>(.*?)<\/loc>/.exec(s)[1]).sort(), [...expected.map(p => origin + p.path), ...blogEntries].sort());
   for (const item of expected) {
@@ -210,7 +234,7 @@ test('protected files remain byte-identical to the migration baseline', () => {
 test('the generator is deterministic and preserves source fragments', () => {
   const files = [...generated.map(p => p.file), ...blogGenerated.pages.map(p => p.file), ...blogGenerated.feeds.map(f => f.file), 'sitemap.xml', 'robots.txt'];
   const before = files.map(p => fs.readFileSync(path.join(root, p)));
-  const sourcePaths = pages.flatMap(page => languages.map(lang => `_fonte/conteudo/${lang}/${page.id}.html`));
+  const sourcePaths = pages.flatMap(page => Object.keys(page.paths).map(lang => `_fonte/conteudo/${lang}/${page.id}.html`));
   const sourceBefore = sourcePaths.map(read);
   execFileSync(process.execPath, ['_fonte/gerar.mjs'], { cwd: root, encoding: 'utf8' });
   files.forEach((p, i) => assert.deepEqual(fs.readFileSync(path.join(root, p)), before[i], p));
@@ -228,15 +252,15 @@ test('generated text and source files are valid BOM-free UTF-8', () => {
   }
 });
 
-function languageRun({ current = 'pt', search = '', saved, browser = ['en-US'], storageThrows = false, dismissed = false } = {}) {
+function languageRun({ page = byId.jogo, current = 'pt', search = '', saved, browser = ['en-US'], storageThrows = false, dismissed = false } = {}) {
   const elements = {};
   function element(a = {}) { return { a, hidden: true, handlers: {}, textContent: '', getAttribute(k) { return this.a[k]; }, setAttribute(k, v) { this.a[k] = v; }, addEventListener(k, fn) { this.handlers[k] = fn; } }; }
-  const anchors = languages.map(lang => element({ 'data-idioma': lang, href: byId.jogo.paths[lang] }));
+  const anchors = Object.keys(page.paths).map(lang => element({ 'data-idioma': lang, href: page.paths[lang] }));
   for (const id of ['language-suggestion', 'language-suggestion-link', 'language-dismiss']) elements[id] = element();
   let stored = saved; const sessions = new Map();
   if (dismissed) sessions.set(`melbees-dismiss-${current}-en`, '1');
   const storage = { getItem() { if (storageThrows) throw new Error('blocked'); return stored; }, setItem(k, value) { if (storageThrows) throw new Error('blocked'); stored = value; } };
-  const location = Object.freeze({ href: origin + byId.jogo.paths[current] + search + '#como-jogar', search, hash: '#como-jogar' });
+  const location = Object.freeze({ href: origin + page.paths[current] + search + '#como-jogar', search, hash: '#como-jogar' });
   const document = { documentElement: element({ 'data-idioma': current }), querySelectorAll: () => anchors, getElementById: id => elements[id] };
   vm.runInNewContext(read('assets/language.js'), { document, location, navigator: { languages: browser }, localStorage: storage, sessionStorage: { getItem: k => sessions.get(k), setItem: (k, v) => sessions.set(k, v) }, URL, URLSearchParams });
   return { elements, anchors, stored: () => stored, sessions };
@@ -1121,7 +1145,7 @@ test('Como jogar is in the menu and the footer of every page; every indexable fi
     const footer = /<footer>([\s\S]*?)<\/footer>/.exec(html)[1];
     const link = `href="${byId['como-jogar'].paths[item.lang]}"`;
     assert.ok(menu.includes(link) && footer.includes(link), `${item.file}: Como jogar`);
-    if (item.redirect || item.page.id === '404') { assert.doesNotMatch(html, /application\/ld\+json/, item.file); continue; }
+    if (expectsNoindex(item)) { assert.doesNotMatch(html, /application\/ld\+json/, item.file); continue; }
     const title = /<title>([^<]*)<\/title>/.exec(html)[1];
     assert.match(title, /Melbees/, item.file);
     assert.ok(!titles.has(title), `${item.file}: duplicate title ${title}`); titles.add(title);
