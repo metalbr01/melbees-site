@@ -214,7 +214,8 @@ test('Melbees: Tap it! keeps all five destinations verbatim and counts clicks by
     const [consent, , config] = window.dataLayer;
     assert.equal(consent[0], 'consent');
     assert.equal(consent[1], 'default');
-    assert.deepEqual({ ...consent[2] }, { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    assert.equal(consent[2].analytics_storage, 'denied');
+    assert.ok(consent[2].region.includes('PT') && !consent[2].region.includes('BR'));
     assert.equal(config[0], 'config');
     assert.equal(config[2].page_location, origin + path + (search ? `?utm_source=${canal}` : ''));
     assert.equal(config[2].page_referrer, '');

@@ -6,10 +6,11 @@
   const id = 'G-YXE2FT28NC';
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
+  // EEA, United Kingdom and Switzerland: no measurement cookie unless consent is given.
+  gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'] });
   const steps = document.querySelectorAll('a[data-tapit-step]');
   const config = { allow_google_signals: false, allow_ad_personalization_signals: false };
   if (steps.length) {
-    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     const channels = ['kwai', 'tiktok', 'instagram', 'facebook', 'youtube', 'whatsapp', 'discord', 'telegram', 'email', 'qr', 'reddit', 'threads', 'bluesky', 'linkedin', 'x'];
     const source = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
     const canal = !source ? 'direto' : channels.includes(source) ? source : 'outro';
@@ -20,9 +21,6 @@
         gtag('event', `tapit_${step.dataset.tapitStep}`, { canal, idioma: document.documentElement.lang });
       });
     }
-  } else {
-    // EEA, United Kingdom and Switzerland: no measurement cookie unless consent is given.
-    gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'] });
   }
   gtag('js', new Date());
   gtag('config', id, config);
