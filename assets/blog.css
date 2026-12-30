@@ -90,6 +90,8 @@
 .post-body .opina::before{content:"";position:absolute;left:14px;top:16px;width:66px;height:66px;background:center/contain no-repeat}
 .post-body .opina-lil::before{background-image:url(/assets/blog/hosts/lil.webp)}
 .post-body .opina-dot::before{background-image:url(/assets/blog/hosts/dot.webp)}
+.post-body .opina-pow::before{background-image:url(/assets/blog/hosts/pow.webp)}
+.post-body .opina-mel::before{background-image:url(/assets/blog/hosts/mel.webp)}
 .post-body .opina p{margin:0}
 .post-body .opina p.quem{font-family:var(--font-display);font-weight:800;margin-bottom:4px}
 .post-body blockquote{margin:20px 0 0;padding:4px 18px;border-left:4px solid var(--honey)}
