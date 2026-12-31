@@ -44,6 +44,11 @@
       "build": 51,
       "update": "optional",
       "min_build": 1
+    },
+    {
+      "build": 52,
+      "update": "optional",
+      "min_build": 1
     }
   ],
   "windows": [
