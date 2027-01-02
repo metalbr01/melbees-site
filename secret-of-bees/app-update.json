@@ -236,6 +236,11 @@
       "build": 2026123100,
       "update": "optional",
       "min_build": 1
+    },
+    {
+      "build": 2027010100,
+      "update": "optional",
+      "min_build": 1
     }
   ]
 }
